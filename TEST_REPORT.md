@@ -359,3 +359,38 @@ Navigation timings were 0.12–0.37 s per page. Sidebar, universe selector (30 t
 
 No bugs were found in: the backtest accounting kernel, the performance math, buy-and-hold, the risk-gate thresholds, the strategy spec validation, BH/BY, the partition embargo, frozen selection, or indicator causality. All hand calculations matched.
 
+## Step 11 — Submission integrity (read-only)
+
+- **Date/time:** 2026-12-01 09:40–09:44
+- **Commands:** `unzip -t FINAL_SUBMISSION/Yagiz_Omur_Arik_20190808027_CSE481_Source.zip`; `unzip -q … -d <scratch>/zip_extract` (a new empty temp dir **outside the repo**); `sha256sum`; `pypdf.PdfReader(...).pages`; `git grep`/`grep -r` scans; `git ls-files --error-unmatch .env`; `git check-ignore -v .env`.
+
+### Archive
+| Check | Result |
+|---|---|
+| `unzip -t` | **No errors detected in compressed data** (all 144 entries OK) |
+| Size / entries | **1,043,489 bytes / 144 entries** = docs/progress.md claim ✔ |
+| SHA-256 | `1092bf72cbf565a3df9464d34ed885247c95ccdb61031d0e4540ce4531ef17cd` |
+| Internal `SUBMISSION_MANIFEST.json` | 143 file hashes (all but the manifest itself), **0 mismatches** ✔ |
+| `src/`, `tests/`, configs, locks in the ZIP vs repo HEAD | **byte-identical** (CRLF-normalized) |
+| Files in both but different | 11 docs: `README.md`, `CLASSROOM_DEMO_GUIDE.md`, `DATA_ACCESS_AND_RIGHTS.md`, `FINAL_DELIVERABLES_INDEX.md`, `Final_Technical_Report.md`, `docs/{agent_harness_architecture, backtest_dictionary, context_dictionary, data_dictionary, mr03_methodology, ui_setup}.md`. The ZIP has curated "academic" versions. |
+| ZIP-only files (not in the git repo) | `AI_USE_APPENDIX.md`, `SOURCE_EDITION.txt`, `SUBMISSION_MANIFEST.json`, `scripts/render_report.py`, `docs/{decision_replay, provider_setup, testing_reproducibility}.md`, 24 files under `reports/` (incl. `figures/*.png`, `ai_use_records.json`, `ASELS_derived_trade_returns.csv`), and the report PDF |
+| `docs/assignment.pdf` SHA-256 | `492fcdb9…2ba0bfa` = claimed hash ✔, 16 pages ✔ |
+
+### PDFs
+| File | Pages | Bytes | Notes |
+|---|---|---|---|
+| `FINAL_SUBMISSION/Yagiz_Omur_Arik_20190808027_CSE481_Report.pdf` | **23** | 505,921 | Identified cover/metadata. Byte-identical to the copy in the ZIP (`412dfa78…`). Matches docs/progress.md ("23 pages, 505,921 bytes") ✔ |
+| `Final_Technical_Report.pdf` (repo root) | **21** | 311,411 | **Still a placeholder version:** page 1 shows `Student: [EDIT: full name] · Student number: [EDIT: student number]`; PDF `/Author` = `[Student details to be completed]`. |
+
+### Secrets / personal paths / .env
+- `.env` is **not tracked** (`git ls-files --error-unmatch .env` → no match), it is ignored by `.gitignore:11`, it has **0 commits in history** (`git log --all -- .env`), and no `.env` exists in the clone. Only `.env.example` is tracked, with empty credential values.
+- Secret patterns (`sk-…`, `sk-proj-`, `ghp_`, `github_pat_`, `AKIA…`, `xox?-`, private-key headers, `AIza…`, `Bearer <long>`): **0 hits** in tracked files and in the extracted ZIP.
+- Literal key/password assignments: only synthetic test values (`api_key="synthetic"`, `"SYNTHETIC_SECRET"` in `tests/test_agent_harness.py:207,236,279`).
+- Personal/local paths (`C:\Users\…`, `/Users/`, `/home/`, OS username, OneDrive): **0 hits** in tracked files, the ZIP, or either PDF's text. Only generic `$HOME/Downloads` / `~/Downloads` instructions (`MAC_SETUP_GUIDE.md:8`, `FINAL_ACCEPTANCE.md:22`, `docs/progress.md:127`) and a test fixture string `C:/Users/name/data`.
+- No tracked `.sqlite`, `.db`, `.parquet`, `.pem` or `.key` files.
+
+### Findings
+- **F-23 (Medium, submission consistency):** the root `Final_Technical_Report.pdf` (21 pp) still has student-identity placeholders, but README.md line 22 ("Start with … [the report](Final_Technical_Report.pdf)") and FINAL_ACCEPTANCE §8 point to it. The identified 23-page report exists only as `FINAL_SUBMISSION/Yagiz_Omur_Arik_…_Report.pdf`. docs/progress.md says "No student-identification placeholders remain in the final source ZIP or PDF". That is true for FINAL_SUBMISSION but not for the root PDF a reader opens first.
+- **F-24 (Low, docs):** docs/progress.md cites a "standalone `AI_USE_APPENDIX.md` and `reports/ai_use_records.json`", but neither is in the git repository. They exist only inside the ZIP.
+- **F-25 (Info, rights, for the author to judge):** the ZIP includes `reports/ASELS_derived_trade_returns.csv` (20 per-trade net returns with dates, derived from Yahoo prices). DATA_ACCESS_AND_RIGHTS / FINAL_ACCEPTANCE §17 say data-bearing derived tables are excluded from the academic archive. This file has no raw prices, but it is a derived per-trade series.
+
