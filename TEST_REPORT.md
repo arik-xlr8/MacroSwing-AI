@@ -394,3 +394,44 @@ No bugs were found in: the backtest accounting kernel, the performance math, buy
 - **F-24 (Low, docs):** docs/progress.md cites a "standalone `AI_USE_APPENDIX.md` and `reports/ai_use_records.json`", but neither is in the git repository. They exist only inside the ZIP.
 - **F-25 (Info, rights, for the author to judge):** the ZIP includes `reports/ASELS_derived_trade_returns.csv` (20 per-trade net returns with dates, derived from Yahoo prices). DATA_ACCESS_AND_RIGHTS / FINAL_ACCEPTANCE §17 say data-bearing derived tables are excluded from the academic archive. This file has no raw prices, but it is a derived per-trade series.
 
+## Step 12 — Docs vs reality
+
+- **Date/time:** 2026-12-01 09:42–09:46
+- **Method:** each numeric claim in README.md, FINAL_ACCEPTANCE.md, FINAL_DELIVERABLES_INDEX.md and docs/progress.md (plus ui_acceptance/agent_mcp_tools/testing_reproducibility) was compared with the code, the test runs above, and a run of the **extracted ZIP's own suite** (temp dir outside the repo, with the ZIP's `src` first on `PYTHONPATH`).
+- Extra commands: `cd <tmp>/BIST_Intelligence && python -m pytest tests/test_config.py tests/test_contracts.py tests/test_package.py tests/test_market.py tests/test_context.py tests/test_backtesting.py -q` → **172 passed, 1 skipped in 4.29 s**. Full ZIP suite → 247 passed, 32 failed, 14 skipped.
+
+### Confirmed claims ✔
+| Claim (source) | Reality |
+|---|---|
+| 17 MCP tools (README, agent_mcp_tools.md, FINAL_ACCEPTANCE §13) | 17 in `catalog.TOOLS`, names identical, 17 over real stdio (stub) |
+| 17 guarded states (README) | `HarnessState`/`STATES` = 17, guards verified (Step 8) |
+| 6 roles (README) | `ROLES` = 6, covering exactly the 17 tools |
+| 12 pages (README, ui_acceptance §2) | `PAGES` = 12, all render (Step 9) |
+| 30-stock fixed universe | 30, roster checksum enforced |
+| ToolArgs bounds: dates 2015-01-01..2026-11-23, horizons 1/3/5/10/20/60/120, rows ≤ 30, default 5 (agent_mcp_tools.md) | exact (Step 7) |
+| MCP protocol 2025-11-25 (agent_mcp_tools.md) | 2025-11-25 |
+| 35 market snapshots (all docs) | tracked `reports/phase02_coverage.json` lists 50 instruments, **35 with a snapshot** (15 sector indices without data). The snapshots themselves can't be verified (no cache). |
+| ZIP 1,043,489 bytes / 144 entries; PDF 23 pp / 505,921 bytes (progress.md) | exact |
+| Assignment PDF SHA-256 `492fcdb9…`, 16 pages | exact |
+| 13 deliverables: 6 COMPLETE / 7 PARTIAL (progress.md; FINAL_ACCEPTANCE §7) | FINAL_DELIVERABLES_INDEX rows: COMPLETE = 1,2,3,4,9,12 (6); PARTIAL = 5,6,7,8,10,11,13 (7) |
+| ZIP data-independent subset: "172 passed, one … skipped" (ZIP docs/testing_reproducibility.md; progress.md) | **172 passed, 1 skipped**, reproduced exactly |
+| `.env` ignored/untracked; no secrets (FINAL_ACCEPTANCE §15) | confirmed (Step 11) |
+
+### Mismatches ✘
+| # | Claim (file:line) | Reality |
+|---|---|---|
+| M1 | "291 tests passed" (README.md:22; FINAL_ACCEPTANCE.md §12 "291 passed … zero skips") | 293 tests are collected now. A fresh clone gives **249 passed / 30 failed / 14 skipped**. |
+| M2 | "292 tests passed … no skips" (docs/progress.md, "clean Windows academic submission"; ZIP testing_reproducibility.md) | 293 collected; not reproducible without the private cache |
+| M3 | "**288 tests pass**" (README.md:28, labelled "Current product") and "262 tests pass" (README.md:30, "Latest:") | stale. README has three different "current/latest" test counts (291, 288, 262) |
+| M4 | "Extracted source subset: **52 passed** in 3.39s" (FINAL_ACCEPTANCE §12) | the documented subset gives **172 passed, 1 skipped**. progress.md also says 172. FINAL_ACCEPTANCE contradicts it. |
+| M5 | "all **80** code-file format checks" (FINAL_ACCEPTANCE §12); "**83**-file formatting" (progress.md) | **85** tracked `.py` files, all formatted. But `ruff format --check .` **fails** on `docs/mr03_acceptance.md:151` (F-05). |
+| M6 | Academic ZIP is `FINAL_SUBMISSION/BIST_Intelligence_Source.zip` (FINAL_ACCEPTANCE.md:13, §9) and "Upload … BIST_Intelligence_Source.zip; Final_Technical_Report.pdf" (FINAL_ACCEPTANCE.md:26, §22) | Those files **don't exist**. FINAL_SUBMISSION has `Yagiz_Omur_Arik_20190808027_CSE481_Source.zip` and `…_Report.pdf`. |
+| M7 | Report "21 pages" (FINAL_ACCEPTANCE §8) | the FINAL_SUBMISSION report is **23 pages**. The 21-page file is the root `Final_Technical_Report.pdf`, which **still has `[EDIT: full name]` placeholders** (F-23). |
+| M8 | "No student-identification placeholders remain in the final source ZIP or PDF" (docs/progress.md:3) | true for FINAL_SUBMISSION and the ZIP. False for root `Final_Technical_Report.pdf`, which README.md:23 links as "the report". |
+| M9 | Root `FINAL_DELIVERABLES_INDEX.md` and `CLASSROOM_DEMO_GUIDE.md` are "the" deliverables (README.md:23) | both **differ** from their `FINAL_SUBMISSION/` copies (and from the ZIP copies) |
+| M10 | Standalone `AI_USE_APPENDIX.md`, `reports/ai_use_records.json` (docs/progress.md:7) | not in the git repo, only in the ZIP |
+| M11 | Launcher works with "Python 3.11 or newer" (README.md:45; `pyproject.toml: requires-python >=3.11`) | `presentation/launch.py:14-15` **refuses anything but 3.12** ("Use a native Python 3.12 environment"), so `START_*` fails on 3.11/3.13 although the package installs |
+| M12 | "Its launcher presents explicit data-access instructions until authorized caches are supplied" (README.md:24, FINAL_ACCEPTANCE §9) | only the ZIP edition (`SOURCE_EDITION.txt`). The git repo shows 10 `FileNotFoundError` pages (F-18). `presentation.launch --check` in the repo fails with a clear message. |
+| M13 | Linked evidence files: README.md (9 links, e.g. `reports/ui07/verification.json`, `reports/mr03/*.md`), FINAL_ACCEPTANCE.md (4: `reports/final/{packages,pdf_verification,secrets_audit,package_smoke}.json`), FINAL_DELIVERABLES_INDEX.md (5), docs/progress.md (18), docs/ui_acceptance.md (14) | **all missing in a clone** (gitignored `reports/*/`). Deliverables 4–6 point to `reports/mr03/*_report.md`, which exist only flattened inside the ZIP (`reports/*.md`). |
+| M14 | Remaining counts in FINAL_ACCEPTANCE §13–14 (13 schema-valid responses, 17 MCP calls, 28.17 s, 44 MR03 / 22 context / 20 backtest artifacts, 313 SQLite revisions, 26 stored cases) | **NOT VERIFIABLE**: they depend on the gitignored cache/database |
+
