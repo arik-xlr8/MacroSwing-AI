@@ -4,7 +4,65 @@ Branch: `testing/full-test-suite` (from `main` @ `feb9ff1`). Read-only QA: no tr
 
 ## FINAL SUMMARY
 
-_(filled in at step 14)_
+**Tested:** `main` @ `feb9ff1`, fresh clone, Windows 11, CPython 3.12.10, all dependencies from the lock files. Every test was offline: no market-data downloads, no LLM calls, no build/package/finalize scripts or launchers run. **No tracked file was modified.** `git diff --stat main` shows only `TEST_REPORT.md` and `qa_tests/`.
+
+### Headline numbers
+| Item | Result |
+|---|---|
+| Existing suite (`tests/`, 293 tests) | **249 passed, 30 failed, 14 skipped**. All 30 failures and 14 skips come from gitignored research artifacts/caches missing in a public clone. No logic failures. |
+| New QA suite (`qa_tests/`, 270 tests) | **262 passed, 8 xfailed**. Each xfail is a strict, documented bug. |
+| Combined (563 tests) | 511 passed, 30 failed, 14 skipped, 8 xfailed |
+| Line coverage, existing suite (`src/`) | **58%** (2562 / 4393 statements). Pure-logic kernels 85–100%. MCP adapters 25%, UI 44%. |
+| `ruff check` | pass (src, tests, experiments, qa_tests) |
+| `ruff format --check` | 85/85 `.py` files formatted. `ruff format --check .` **fails** on a snippet in `docs/mr03_acceptance.md` (F-05). |
+| Determinism | 5 runs (natural ×2, reversed, 2 random seeds) plus 293 single-test processes: **0 outcome differences** |
+| CLI `--help` | 11/11 exit 0 |
+| MCP | 17 tools (matches docs); real server **cannot start without data** (F-02). Protocol works with a stub. |
+| Agent harness | 17 states, 6 roles, guards OK; 2 bugs (F-13, F-15) |
+| Streamlit | 12/12 pages render without exceptions; 10 show a caught `FileNotFoundError`; HTTP health 200 |
+| Submission ZIP | `unzip -t` OK, 144 entries, manifest 143/143 hashes match, src/tests identical to repo; its data-independent subset reproduces **172 passed, 1 skipped** exactly |
+| Secrets | none found; `.env` never tracked |
+
+### Every finding (most severe first)
+No High/Critical issues: no wrong financial arithmetic, no look-ahead in any production code path tested, no secrets. Hand-calculated backtest, performance, buy-and-hold, BH/BY, embargo and indicator values all matched.
+
+| ID | Severity | Where (file:line) | What | Repro |
+|---|---|---|---|---|
+| F-20 | **Medium** (look-ahead) | `src/macroswing/sector/relative.py:104` | `closes.loc[:as_of]` on an **unsorted** index with a Timestamp `as_of` slices positionally and silently uses future rows (in the demo the ranking inverts). Latent: current callers pass sorted data. | `qa_tests/test_qa_market_sector.py::test_rank_on_unsorted_index_does_not_use_future_rows` |
+| F-19 | **Medium** (data correctness) | `src/macroswing/market/calendar.py:31-35` | `"9-12 July"` → only days 9 and 12; interior and cross-month range days are not marked closed. Depends on the official table's format (not verifiable offline). | `test_qa_market_sector.py::test_multi_day_hyphen_range_includes_interior_days`, `::test_cross_month_range_includes_interior_days` |
+| F-02 | **Medium** (robustness) | `src/macroswing/mcp_server/catalog.py:70` | MCP server crashes at startup if `reports/context04/latest.json` is missing; the client only sees `McpError: Connection closed`. This breaks the AI assistant on any fresh clone. | `python -m macroswing.mcp_server.server` (exit 1, 0 stdout bytes) |
+| F-01 | **Medium** (test hygiene) | `tests/test_agent_harness.py`, `tests/test_final_delivery.py`, `tests/test_presentation.py` | 30 data-dependent tests have no skip guard, so `pytest` exits 1 on a public clone | `pytest` in a fresh clone |
+| F-18 | **Medium** (delivery/docs) | README.md:24; untracked `SOURCE_EDITION.txt` | The documented "data-access instructions" screen only exists in the ZIP edition; the repo shows 10 error pages | `streamlit run streamlit_app.py` in a clone |
+| F-23 | **Medium** (submission) | `Final_Technical_Report.pdf` (root, 21 pp) | Still has `[EDIT: full name]` / `[EDIT: student number]` placeholders, and README links it as "the report". The identified 23-page PDF is only in `FINAL_SUBMISSION/`. | `pypdf` page 1 text, `/Author` metadata |
+| F-13 | Low (BUG) | `src/macroswing/harness/workflow.py:126` | A boolean claim `True` passes grounding against an observed integer `1` | `test_qa_agent_harness.py::test_bool_claim_for_int_field_rejected` |
+| F-15 | Low (BUG) | `src/macroswing/memory/store.py:44-60` | The hash chain has no head anchor; deleting the latest revision(s) still verifies, so a review can be rolled back undetected | `test_qa_agent_harness.py::test_truncating_latest_revision_is_detected` |
+| F-12 | Low (disclosure) | `src/macroswing/mcp_server/server.py:38-43` | Error text sent to the MCP client/LLM includes absolute local paths with the OS username, contradicting the code comment at :39 | `test_qa_mcp_offline.py::test_error_text_does_not_leak_absolute_local_path` |
+| F-16 | Low (privacy/UX) | `src/macroswing/presentation/app.py:913` | The UI shows `str(exc)`, including absolute paths | `test_qa_streamlit_pages.py::test_ui_error_does_not_expose_absolute_paths` |
+| F-21 | Low (validation) | `src/macroswing/sector/relative.py` / `technical/engine.py:62` | Zero/negative peer closes yield ±inf returns counted as valid peers | `test_qa_market_sector.py::test_zero_peer_price_is_rejected_or_excluded` |
+| F-14 | Low (secrets hygiene) | `src/macroswing/agents/provider.py:32,39` | `load_dotenv` puts the API key into `os.environ`, so it is inherited by the MCP and Streamlit child processes | `test_qa_agent_harness.py::test_environment_loader_reads_dotenv_and_mutates_process_env` |
+| F-04 | Low (side effect) | `tests/test_final_delivery.py:55`, `tests/test_presentation.py:18`, `presentation/services.py:273-275` | The suite creates/opens `data/memory/analyses.sqlite3` **inside the repo**. In the author's workspace that is the real decision DB. | `pytest` → `ls data/memory` |
+| F-05 | Low (tooling) | `docs/mr03_acceptance.md:149-157` | `ruff format --check .` exits 1 | `ruff format --check .` |
+| F-06 | Low (code quality) | `src/macroswing/presentation/services.py:27-45` | `lru_cache` on methods returns shared mutable dicts | code reading |
+| F-08 | Low (UX) | research/verify CLIs | Raw tracebacks when the cache is missing | `python -m macroswing.patterns.research --verify` |
+| F-09 | Low (safe defaults) | `src/macroswing/patterns/research.py:540` | With no arguments it writes into `reports/mr03`; other research CLIs default to `None` output (not executed) | code reading |
+| F-10 | Low (portability) | 14 `read_text()` calls without `encoding=`, e.g. `backtesting/research.py:90` | Decoded with cp1254 on this Windows host vs UTF-8 on Mac | code reading |
+| F-17 | Low (diagnostics) | `src/macroswing/harness/application.py:402` | Failure is recorded only as `workflow_failed:ExceptionGroup` | AI Assistant page without cache |
+| F-03 / F-24 | Low (docs) | README.md:22,28,30; FINAL_ACCEPTANCE §8,§9,§12,§22; docs/progress.md | Stale/contradictory counts (288/291/292/262 tests; 52 vs 172; 80/83 vs 85 files; 21 vs 23 pages), a ZIP name that doesn't exist (`BIST_Intelligence_Source.zip`), files that exist only in the ZIP. Full list: **Step 12, M1–M14**. | see Step 12 |
+| F-07, F-11, F-22, F-25 | Info | — | 42% of code unexercised without the cache; an empty directory is left by `harness.demonstration`; the `test_weekday_pattern` name gets collected by pytest; the ZIP contains a derived per-trade return CSV (the author should judge it against the data-rights statement) | Steps 5, 6, 10, 11 |
+
+### NOT TESTED (and why)
+- **Everything that needs the private, gitignored data** (`data/`, `reports/mr03`, `context04`, `backtest05`, `agent06`, `ui07`, `final`): the 30 failing and 14 skipped existing tests, all 17 MCP tool adapters against real artifacts, the 10 data-driven UI pages and their widgets, the `--verify` hash checks of 35 snapshots / 44 / 22 / 20 artifacts, and the claims in FINAL_ACCEPTANCE §13–14 (13 schema-valid responses, 313 revisions, etc.). Fabricating data was not allowed.
+- **Live LLM inference** (Ollama/OpenAI) and the end-to-end `analyze_query` workflow with a real model: forbidden, and no model available.
+- **Network downloads** (`data_sources.yahoo`, `data_sources.references`, `market.cli` import/normalize on real data): forbidden.
+- **Build/package/finalize/personalize scripts, `SETUP_*`/`START_*` launchers, `.bat`/`.command` files**: forbidden. So the ZIP's clean-install claims and the Mac setup were not reproduced.
+- **macOS/Linux** lock-file installs and behavior: only a Windows host was available.
+- **Visual/browser rendering** of the Streamlit UI and charts: AppTest and HTTP only.
+- **Report PDF content accuracy**: only page counts, metadata and identity text were checked.
+
+### Housekeeping notes
+- The existing suite created `data/memory/analyses.sqlite3` (empty, gitignored) in the clone (F-04). It was left in place.
+- Earlier, an MSYS path-translation slip during the coverage step created **empty** folders at `C:\c\Users\…` (outside the repo, no files). Please delete `C:\c` manually.
+- The venv, coverage files, JUnit XMLs and the extracted ZIP live in the session scratch directory, outside the repo.
 
 ---
 
