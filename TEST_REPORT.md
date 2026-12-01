@@ -435,3 +435,25 @@ No bugs were found in: the backtest accounting kernel, the performance math, buy
 | M13 | Linked evidence files: README.md (9 links, e.g. `reports/ui07/verification.json`, `reports/mr03/*.md`), FINAL_ACCEPTANCE.md (4: `reports/final/{packages,pdf_verification,secrets_audit,package_smoke}.json`), FINAL_DELIVERABLES_INDEX.md (5), docs/progress.md (18), docs/ui_acceptance.md (14) | **all missing in a clone** (gitignored `reports/*/`). Deliverables 4–6 point to `reports/mr03/*_report.md`, which exist only flattened inside the ZIP (`reports/*.md`). |
 | M14 | Remaining counts in FINAL_ACCEPTANCE §13–14 (13 schema-valid responses, 17 MCP calls, 28.17 s, 44 MR03 / 22 context / 20 backtest artifacts, 313 SQLite revisions, 26 stored cases) | **NOT VERIFIABLE**: they depend on the gitignored cache/database |
 
+## Step 13 — Determinism and order independence
+
+- **Date/time:** 2026-12-01 09:44–09:52
+- **Commands** (all on `tests` + `qa_tests` together, with `--junitxml=<scratch>/<run>.xml` written outside the repo):
+  - `python -m pytest tests qa_tests -q -p no:randomly -p no:cacheprovider` ×2 (natural order)
+  - `PYTHONPATH=<scratch>/plug python -m pytest tests qa_tests -q -p no:randomly -p no:cacheprovider -p reverse_order`. `reverse_order` is a 2-line conftest-free plugin kept in the scratch dir (`items.reverse()`), not in the repo.
+  - `python -m pytest tests qa_tests -q -p randomly -p no:cacheprovider --randomly-seed=12345` and `--randomly-seed=987` (pytest-randomly shuffles modules, classes and tests, and reseeds `random`/`numpy` per test)
+- The JUnit XMLs were compared per test id with a small ElementTree script.
+
+| Run | Totals | Per-test outcome differences vs natural #1 | Order |
+|---|---|---|---|
+| natural #1 | 511 passed, 30 failed, 14 skipped, 8 xfailed (563) | — | — |
+| natural #2 | identical | **0** | same |
+| reversed | identical | **0** | exact reverse ✔ |
+| random seed 12345 | identical | **0** | shuffled ✔ |
+| random seed 987 | identical | **0** | shuffled ✔ |
+
+- **Result: the suite is deterministic and order-independent.** No flaky tests, and no test depends on state another test leaves behind. Step 3 (293 single-test processes) already gave the same result for `tests/`.
+- The 30 failures are the same 30 missing-artifact tests from Step 2 in every run. The 8 xfails are the documented bugs F-12, F-13, F-15, F-16, F-19 (×2), F-20, F-21.
+- Wall time was stable (25.9–26.1 s).
+- Side effect seen again: the existing suite (re)uses `data/memory/analyses.sqlite3` in the repo (F-04; gitignored, so `git status` stays clean). The QA tests always use `tmp_path` or `MACROSWING_MEMORY_PATH`.
+
