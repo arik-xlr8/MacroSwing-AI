@@ -154,3 +154,50 @@ Informational extended lint on `src/` (NOT part of the project config, so not fa
 - **F-05 (Low, tooling/docs):** `ruff format --check .` exits 1 because of the Python snippet in `docs/mr03_acceptance.md:149-157`. Repro: `ruff format --check .` with ruff 0.17.6.
 - **F-06 (Low, code quality):** `lru_cache` on instance methods returns shared mutable dicts (`src/macroswing/presentation/services.py:27-45`).
 
+## Step 5 — Coverage
+
+- **Date/time:** 2026-12-01 09:19
+- **Command:** `COVERAGE_FILE=<tempdir>/.coverage python -m pytest -q -p no:randomly -p no:cacheprovider --cov=macroswing --cov-report=term-missing --cov-report=json:<tempdir>/cov.json` (pytest-cov 7.1.0 / coverage 7.18.0, venv only, not added to pyproject)
+- Suite outcome under coverage: 249 passed, 30 failed, 14 skipped (same as Step 2), 29.56 s.
+- **TOTAL statement coverage: 58% (2,562 / 4,393 statements)** with no data cache. Subprocess code (the MCP server child process) is not measured.
+
+### By subpackage (lowest first)
+| Subpackage | Covered/Statements | % | Missed |
+|---|---|---|---|
+| mcp_server | 65/261 | 24.9% | 196 |
+| data_sources | 43/120 | 35.8% | 77 |
+| harness | 199/503 | 39.6% | 304 |
+| presentation | 280/639 | 43.8% | 359 |
+| patterns | 230/493 | 46.7% | 263 |
+| evidence | 156/313 | 49.8% | 157 |
+| backtesting | 236/424 | 55.7% | 188 |
+| macro | 74/123 | 60.2% | 49 |
+| news | 49/71 | 69.0% | 22 |
+| market | 278/396 | 70.2% | 118 |
+| fundamentals | 132/184 | 71.7% | 52 |
+| speech | 67/81 | 82.7% | 14 |
+| sector | 39/45 | 86.7% | 6 |
+| risk | 28/32 | 87.5% | 4 |
+| technical | 234/248 | 94.4% | 14 |
+| strategies | 95/99 | 96.0% | 4 |
+| agents | 91/94 | 96.8% | 3 |
+| memory | 50/51 | 98.0% | 1 |
+| core | 216/216 | 100.0% | 0 |
+
+### Biggest untested areas (statements missed)
+| File | Cover | Missing lines | Why |
+|---|---|---|---|
+| presentation/app.py | 38% (163/433) | 126-187, 224-272, 284-338, 376-420, 439-521, … | Page bodies only render with the data cache. |
+| patterns/research.py | 16% (46/286) | 192-264, 268-526 | Full MR03 pipeline `run_research` needs `data/processed/market`. |
+| backtesting/research.py | 16% (29/186) | 104-408, 412-446 | Full backtest research run needs the cache. |
+| mcp_server/catalog.py | 24% (47/199) | 67-85, 144-430, 433-515 | Every tool adapter is untested without artifacts; the server dies in `__init__`. |
+| evidence/research.py | 29% (60/210) | 164-446, 450-503 | Context research pipeline needs `data/raw/context_*`. |
+| harness/application.py | 41% (100/244) | 198-401, 414-559 | The MCP-backed workflow path can't run without the server. |
+| market/cli.py, harness/cli.py, mcp_server/server.py, data_sources/references.py | 0% | all | No CLI tests exist (the server's 0% is partly a subprocess-measurement artifact). |
+| harness/experiments.py, harness/demonstration.py | 30% / 23% | 60-247 / 22-87 | Need agent06 artifacts. |
+
+Well-covered pure-logic kernels: core (100%), technical (94%), strategies (96%), memory (98%), agents (97%), risk (88%), sector (87%), backtesting/engine.py (85%), performance.py (92%).
+
+### Findings
+- **F-07 (Info):** Without the private cache, about 42% of statements, including all 17 MCP tool adapters and every UI page body, are unexercised on a fresh clone. The documented UI/MCP verification can't be reproduced from the public repository.
+
