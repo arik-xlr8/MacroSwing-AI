@@ -1,0 +1,23 @@
+# Agent integration overlay; install after requirements-context-lock.txt.
+-r requirements-context-lock.txt
+mcp==1.30.0
+anyio==4.16.0
+httpx==0.29.0
+httpx-sse==0.4.3
+httpcore==1.0.9
+h11==0.16.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+pyjwt==2.15.1
+python-multipart==0.0.34
+sse-starlette==3.7.1
+starlette==1.10.0
+uvicorn==0.55.0
+attrs==26.1.0
+click==8.5.1
+cryptography==50.0.2
+pywin32==312; sys_platform == "win32"

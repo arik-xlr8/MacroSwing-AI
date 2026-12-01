@@ -1,0 +1,12 @@
+# Verified Windows Python 3.12 overlay. Native macOS arm64 execution remains pending.
+-r requirements-agents-lock.txt
+streamlit==1.67.0
+plotly==6.9.0
+altair==6.3.0
+itsdangerous==2.2.0
+jinja2==3.1.6
+MarkupSafe==3.0.4
+narwhals==2.30.0
+pillow==13.0.0
+pydeck==0.9.3
+watchdog==7.1.1

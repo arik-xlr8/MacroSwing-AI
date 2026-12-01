@@ -1,0 +1,4 @@
+# Additional runtime dependency on top of the preserved market lock.
+# Tested on Python 3.12.3 / Windows x64. Native macOS arm64 installation remains untested.
+-r requirements-market-lock.txt
+pypdf==7.2.0

@@ -1,0 +1,4 @@
+# Optional report authoring only; not needed to run the delivered app/PDF.
+reportlab==5.1.2
+matplotlib==3.11.2
+pymupdf==2.2

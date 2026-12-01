@@ -1,5 +1,5 @@
-# PDF §§5–6, 10, 18. Proposed provider adapter. Start date is open.
+# PDF §§5–6, 10, 18. Phase 02 requested window; availability varies by instrument.
 provider: yahoo_finance
 index: XU100
 fields: [open, high, low, close, volume, adjusted_close]
-start_date: null
+start_date: 2015-01-01

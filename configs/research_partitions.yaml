@@ -1,0 +1,10 @@
+# Frozen before any pattern discovery. Provisional dates, no performance-based tuning.
+version: phase02-v1
+horizons: [1, 3, 5, 10, 20, 60, 120]
+shuffle: false
+purge_sessions: 120
+discovery: [2015-01-01, 2020-12-31]
+validation: [2021-01-01, 2023-12-31]
+test: [2024-01-01, 2026-11-23]
+label_policy: outcome_must_mature_within_same_partition
+feature_policy: trailing_only_fit_on_discovery

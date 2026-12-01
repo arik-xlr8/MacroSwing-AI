@@ -1,0 +1,3815 @@
+{
+  "acquired_stocks": 30,
+  "acquisition_manifest_sha256": "60b12e41ec5c7ae00a89cf8e25365b9cc8137965fb96d2bcd9a014de86a1c672",
+  "additional_closure_source": "https://www.kap.org.tr/en/Bildirim/1111497",
+  "benchmark_available": true,
+  "claim": "Genuine source observations passing structural checks; not verified backtest results",
+  "first_date": "2015-01-02",
+  "genuine_stock_observations": 87001,
+  "genuine_total_observations": 101877,
+  "holiday_source": "https://www.borsaistanbul.com/en/official-holidays",
+  "holiday_source_sha256": "a8d4b8eee9f00af0f5522a9b0dddf2b98ec0273740bf4d432b3e54316a9cc752",
+  "instruments": [
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 21,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2018-05-23",
+        "2018-05-24",
+        "2018-05-25",
+        "2018-05-28",
+        "2018-05-29",
+        "2018-05-30",
+        "2018-05-31",
+        "2018-06-01",
+        "2018-06-04",
+        "2018-06-05",
+        "2018-06-06",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2968,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ASELS.IS",
+        "retrieved_at": "2026-11-30T15:59:10.856337Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ASELS.IS/history/",
+        "ticker": "ASELS"
+      },
+      "quarantined_count": 61,
+      "raw_rows": 3029,
+      "sector": "Technology / Defense",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ASELS/134c1c267bcf85c3e1f846f7cf714b5710fe8ec933339df6094ddb53602d1dfa",
+      "split_events": 3,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ASELS",
+      "version": "134c1c267bcf85c3e1f846f7cf714b5710fe8ec933339df6094ddb53602d1dfa",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 12,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TUPRS.IS",
+        "retrieved_at": "2026-11-30T15:59:12.877220Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TUPRS.IS/history/",
+        "ticker": "TUPRS"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Petroleum / Refining",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TUPRS/ef14dae2392b9d4017bc9aeb4ea020bc4dfd6e6a83359ed9109b21a9e56806b6",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TUPRS",
+      "version": "ef14dae2392b9d4017bc9aeb4ea020bc4dfd6e6a83359ed9109b21a9e56806b6",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 28,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "BIMAS.IS",
+        "retrieved_at": "2026-11-30T15:59:14.973788Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/BIMAS.IS/history/",
+        "ticker": "BIMAS"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Retail Trade",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/BIMAS/fac307d6aaaffed9e61e8a52c88c7286463d00328cf710d5f2c1e48608ff6772",
+      "split_events": 2,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "BIMAS",
+      "version": "fac307d6aaaffed9e61e8a52c88c7286463d00328cf710d5f2c1e48608ff6772",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 2,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "THYAO.IS",
+        "retrieved_at": "2026-11-30T15:59:16.953236Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/THYAO.IS/history/",
+        "ticker": "THYAO"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Transportation / Airlines",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/THYAO/aa3ac1ff9e831eda9ab54c956c6dc573039862c3dd3b1dec7eabdb9ba1a4a608",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "THYAO",
+      "version": "aa3ac1ff9e831eda9ab54c956c6dc573039862c3dd3b1dec7eabdb9ba1a4a608",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 10,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "AKBNK.IS",
+        "retrieved_at": "2026-11-30T15:59:19.022647Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/AKBNK.IS/history/",
+        "ticker": "AKBNK"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Banking",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/AKBNK/5d9a8a5dae0173f71d22d3d22258d57c722beb2945a28d99382a34876929e550",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "AKBNK",
+      "version": "5d9a8a5dae0173f71d22d3d22258d57c722beb2945a28d99382a34876929e550",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 11,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2015-03-31",
+        "2016-01-22",
+        "2016-04-08",
+        "2016-04-11",
+        "2016-04-12",
+        "2016-04-13",
+        "2016-04-14",
+        "2016-04-15",
+        "2016-04-18",
+        "2016-04-19",
+        "2016-04-20",
+        "2016-04-21",
+        "2016-04-22",
+        "2016-04-25",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2966,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "KCHOL.IS",
+        "retrieved_at": "2026-11-30T15:59:21.052553Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/KCHOL.IS/history/",
+        "ticker": "KCHOL"
+      },
+      "quarantined_count": 63,
+      "raw_rows": 3029,
+      "sector": "Holding / Investment",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/KCHOL/8ddcacdba1af8344639db06b070c722cdf2391b31a800d89553cee2c781d96fc",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "KCHOL",
+      "version": "8ddcacdba1af8344639db06b070c722cdf2391b31a800d89553cee2c781d96fc",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 11,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "EREGL.IS",
+        "retrieved_at": "2026-11-30T15:59:23.115503Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/EREGL.IS/history/",
+        "ticker": "EREGL"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Basic Metals / Steel",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/EREGL/b73c3c4a6e769d8880cade9cae2a5c77f057772acafab6e5409ed2ee2e6fb2d4",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "EREGL",
+      "version": "b73c3c4a6e769d8880cade9cae2a5c77f057772acafab6e5409ed2ee2e6fb2d4",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 18,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2018-06-14",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2978,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TCELL.IS",
+        "retrieved_at": "2026-11-30T15:59:25.105370Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TCELL.IS/history/",
+        "ticker": "TCELL"
+      },
+      "quarantined_count": 51,
+      "raw_rows": 3029,
+      "sector": "Telecommunications",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TCELL/81671c1d801560664b954f3f496f007f1e4e76a02b5afa649c0778f499a4e78b",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TCELL",
+      "version": "81671c1d801560664b954f3f496f007f1e4e76a02b5afa649c0778f499a4e78b",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 13,
+      "extreme_move_dates": [
+        "2024-08-01"
+      ],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "CCOLA.IS",
+        "retrieved_at": "2026-11-30T15:59:27.095416Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/CCOLA.IS/history/",
+        "ticker": "CCOLA"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Food & Beverage",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/CCOLA/f45dbe96667b3cf53b22c6dd41b17bbea078fdea2f83c58b0ab98b32ee384a8d",
+      "split_events": 1,
+      "status": "INVESTIGATE",
+      "ticker": "CCOLA",
+      "version": "f45dbe96667b3cf53b22c6dd41b17bbea078fdea2f83c58b0ab98b32ee384a8d",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "extreme_close_change_requires_review",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 7,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "MGROS.IS",
+        "retrieved_at": "2026-11-30T15:59:29.115028Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/MGROS.IS/history/",
+        "ticker": "MGROS"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Retail Trade",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/MGROS/0c6d59dee4990f8342153d365a10b93fffa0fe734b3073bd6d89d869b457d718",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "MGROS",
+      "version": "0c6d59dee4990f8342153d365a10b93fffa0fe734b3073bd6d89d869b457d718",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 2,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09",
+        "2025-08-19",
+        "2025-08-21",
+        "2025-08-22",
+        "2025-08-25",
+        "2025-08-26",
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2025-09-02",
+        "2025-09-05",
+        "2025-09-08",
+        "2025-09-09",
+        "2025-09-15",
+        "2025-09-16",
+        "2025-09-17",
+        "2025-09-19",
+        "2025-09-22",
+        "2025-09-24",
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-23",
+        "2025-10-24",
+        "2025-11-20",
+        "2025-11-21",
+        "2025-12-24",
+        "2026-01-09",
+        "2026-01-12",
+        "2026-01-13",
+        "2026-01-16",
+        "2026-01-26",
+        "2026-01-28",
+        "2026-01-29",
+        "2026-01-30",
+        "2026-02-02",
+        "2026-02-03",
+        "2026-02-05",
+        "2026-02-06",
+        "2026-02-09",
+        "2026-02-11",
+        "2026-02-12",
+        "2026-02-13",
+        "2026-02-16",
+        "2026-02-17",
+        "2026-02-18",
+        "2026-02-19",
+        "2026-02-20",
+        "2026-02-26",
+        "2026-02-27",
+        "2026-03-12",
+        "2026-03-13",
+        "2026-03-16",
+        "2026-03-23",
+        "2026-03-26",
+        "2026-04-02",
+        "2026-04-08",
+        "2026-04-10",
+        "2026-04-13",
+        "2026-04-14",
+        "2026-04-15",
+        "2026-04-16",
+        "2026-04-17",
+        "2026-04-20",
+        "2026-04-21",
+        "2026-04-22",
+        "2026-04-24",
+        "2026-04-27",
+        "2026-04-28",
+        "2026-04-29",
+        "2026-04-30",
+        "2026-05-04",
+        "2026-05-05",
+        "2026-05-06",
+        "2026-05-07",
+        "2026-05-08",
+        "2026-05-11",
+        "2026-05-12",
+        "2026-05-13",
+        "2026-05-14",
+        "2026-05-15",
+        "2026-05-18",
+        "2026-05-20",
+        "2026-05-21",
+        "2026-05-22",
+        "2026-05-25",
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-05",
+        "2026-06-08",
+        "2026-06-09",
+        "2026-06-10",
+        "2026-06-11",
+        "2026-06-12",
+        "2026-06-15",
+        "2026-06-16",
+        "2026-06-17",
+        "2026-06-18",
+        "2026-06-22",
+        "2026-06-23",
+        "2026-06-30",
+        "2026-07-01",
+        "2026-07-07",
+        "2026-07-08",
+        "2026-07-09",
+        "2026-07-10",
+        "2026-07-13",
+        "2026-07-14",
+        "2026-07-16",
+        "2026-07-20",
+        "2026-07-21",
+        "2026-07-22",
+        "2026-07-23",
+        "2026-07-24",
+        "2026-07-27",
+        "2026-07-28",
+        "2026-07-30",
+        "2026-08-03",
+        "2026-08-05",
+        "2026-08-10",
+        "2026-08-11",
+        "2026-08-12",
+        "2026-08-13",
+        "2026-08-14",
+        "2026-08-17",
+        "2026-08-18",
+        "2026-08-19",
+        "2026-08-21",
+        "2026-08-24",
+        "2026-08-27",
+        "2026-09-01",
+        "2026-09-07",
+        "2026-09-08",
+        "2026-09-09",
+        "2026-09-10",
+        "2026-09-11",
+        "2026-09-14",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21",
+        "2026-09-23",
+        "2026-09-24",
+        "2026-09-25",
+        "2026-09-28",
+        "2026-09-29",
+        "2026-09-30",
+        "2026-10-01",
+        "2026-10-23",
+        "2026-10-30",
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2826,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "SASA.IS",
+        "retrieved_at": "2026-11-30T15:59:31.145398Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/SASA.IS/history/",
+        "ticker": "SASA"
+      },
+      "quarantined_count": 203,
+      "raw_rows": 3029,
+      "sector": "Chemicals / Plastics",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/SASA/93781d9bb6fb1b73839d6c5fe89f46a2f8ff0f2b42b4ab3a9a2101dad4b45913",
+      "split_events": 9,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "SASA",
+      "version": "93781d9bb6fb1b73839d6c5fe89f46a2f8ff0f2b42b4ab3a9a2101dad4b45913",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 4,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2024-04-09",
+        "2025-11-24"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TRALT.IS",
+        "retrieved_at": "2026-11-30T15:59:33.272291Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TRALT.IS/history/",
+        "ticker": "TRALT"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Mining",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TRALT/9c6a02f2d0cf20e817f380bd7925108886c24d1716f570886518135183ae3397",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TRALT",
+      "version": "9c6a02f2d0cf20e817f380bd7925108886c24d1716f570886518135183ae3397",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 22,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2980,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "FROTO.IS",
+        "retrieved_at": "2026-11-30T15:59:35.330336Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/FROTO.IS/history/",
+        "ticker": "FROTO"
+      },
+      "quarantined_count": 49,
+      "raw_rows": 3029,
+      "sector": "Automotive",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/FROTO/8911328e04cd2fd7e33c41adca5d0a90c3d0298df12ec1d73f7f73dd55c13a8a",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "FROTO",
+      "version": "8911328e04cd2fd7e33c41adca5d0a90c3d0298df12ec1d73f7f73dd55c13a8a",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 24,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ENKAI.IS",
+        "retrieved_at": "2026-11-30T15:59:37.452331Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ENKAI.IS/history/",
+        "ticker": "ENKAI"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Construction",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ENKAI/881ac43a2de6282fc5bc0975b241eb84070aac5293ecc875d3fdac26da7e8ef2",
+      "split_events": 6,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ENKAI",
+      "version": "881ac43a2de6282fc5bc0975b241eb84070aac5293ecc875d3fdac26da7e8ef2",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 0,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "PGSUS.IS",
+        "retrieved_at": "2026-11-30T15:59:39.438976Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/PGSUS.IS/history/",
+        "ticker": "PGSUS"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Transportation / Airlines",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/PGSUS/4b1ca9452486aa2cf6a3f60f9336a1df6461285cf9a87acb5883739cf7ba7b07",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "PGSUS",
+      "version": "4b1ca9452486aa2cf6a3f60f9336a1df6461285cf9a87acb5883739cf7ba7b07",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 0,
+      "extreme_move_dates": [],
+      "first_date": "2018-02-13",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2018-02-27",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2193,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "MPARK.IS",
+        "retrieved_at": "2026-11-30T15:59:41.371985Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/MPARK.IS/history/",
+        "ticker": "MPARK"
+      },
+      "quarantined_count": 23,
+      "raw_rows": 2216,
+      "sector": "Healthcare",
+      "sessions_not_in_benchmark": [
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/MPARK/4c3fcc66fd919f9f04253e83488747e212cd0449f25d52c8e633af2a2bb76b41",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "MPARK",
+      "version": "4c3fcc66fd919f9f04253e83488747e212cd0449f25d52c8e633af2a2bb76b41",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "starts_after_requested_window",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 10,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "EKGYO.IS",
+        "retrieved_at": "2026-11-30T15:59:43.325681Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/EKGYO.IS/history/",
+        "ticker": "EKGYO"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Real Estate Investment Trust",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/EKGYO/f6ecf419565ff63966cca0d90ec392115272a2542f814fc4163927034679fd98",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "EKGYO",
+      "version": "f6ecf419565ff63966cca0d90ec392115272a2542f814fc4163927034679fd98",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 3,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "GUBRF.IS",
+        "retrieved_at": "2026-11-30T15:59:45.390314Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/GUBRF.IS/history/",
+        "ticker": "GUBRF"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Chemicals / Fertilizer",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/GUBRF/5fd255148ca2d68aa830e5f9e91a23050bc41da2443c8141d42c738603c25340",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "GUBRF",
+      "version": "5fd255148ca2d68aa830e5f9e91a23050bc41da2443c8141d42c738603c25340",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 6,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2020-09-01",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2978,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TURSG.IS",
+        "retrieved_at": "2026-11-30T15:59:47.441810Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TURSG.IS/history/",
+        "ticker": "TURSG"
+      },
+      "quarantined_count": 51,
+      "raw_rows": 3029,
+      "sector": "Insurance",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TURSG/1a689fb615c91433e3b939e3d9db0dbba20b51c8be004ddfd87fb90005987ccc",
+      "split_events": 3,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TURSG",
+      "version": "1a689fb615c91433e3b939e3d9db0dbba20b51c8be004ddfd87fb90005987ccc",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 9,
+      "extreme_move_dates": [],
+      "first_date": "2018-02-08",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2196,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ENJSA.IS",
+        "retrieved_at": "2026-11-30T15:59:49.374967Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ENJSA.IS/history/",
+        "ticker": "ENJSA"
+      },
+      "quarantined_count": 23,
+      "raw_rows": 2219,
+      "sector": "Electric Utilities",
+      "sessions_not_in_benchmark": [
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ENJSA/3b52b34540fe56b37b8604a88b9831d6f8ed88f0a2fc4259c6f5daf7cc023838",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ENJSA",
+      "version": "3b52b34540fe56b37b8604a88b9831d6f8ed88f0a2fc4259c6f5daf7cc023838",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "starts_after_requested_window",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 7,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2980,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TTKOM.IS",
+        "retrieved_at": "2026-11-30T15:59:51.355853Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TTKOM.IS/history/",
+        "ticker": "TTKOM"
+      },
+      "quarantined_count": 49,
+      "raw_rows": 3029,
+      "sector": "Telecommunications",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TTKOM/efc5799841ac873e285d4d0a3e68185756143b20b2f20562851e3911d456162c",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TTKOM",
+      "version": "efc5799841ac873e285d4d0a3e68185756143b20b2f20562851e3911d456162c",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 7,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03",
+        "2020-06-04",
+        "2020-06-05",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2974,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "OYAKC.IS",
+        "retrieved_at": "2026-11-30T15:59:53.487618Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/OYAKC.IS/history/",
+        "ticker": "OYAKC"
+      },
+      "quarantined_count": 55,
+      "raw_rows": 3029,
+      "sector": "Cement",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/OYAKC/b410d85e97c350331c9cbcd78d30864cbfd3955b90b672fee8b75ec596ffbe14",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "OYAKC",
+      "version": "b410d85e97c350331c9cbcd78d30864cbfd3955b90b672fee8b75ec596ffbe14",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 3,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2980,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "AKSEN.IS",
+        "retrieved_at": "2026-11-30T15:59:55.451223Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/AKSEN.IS/history/",
+        "ticker": "AKSEN"
+      },
+      "quarantined_count": 49,
+      "raw_rows": 3029,
+      "sector": "Electric Utilities",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/AKSEN/7c4ffc2b89a36f95f21f1985f69bc7216ab029d70e5371349088689224fd2a67",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "AKSEN",
+      "version": "7c4ffc2b89a36f95f21f1985f69bc7216ab029d70e5371349088689224fd2a67",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 12,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ISMEN.IS",
+        "retrieved_at": "2026-11-30T15:59:57.504583Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ISMEN.IS/history/",
+        "ticker": "ISMEN"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Brokerage / Capital Markets",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ISMEN/cdfd25f02020e09b1a1b8a0cd215042a55b6cdb3f7a5c0de5022bc439d2e18d4",
+      "split_events": 2,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ISMEN",
+      "version": "cdfd25f02020e09b1a1b8a0cd215042a55b6cdb3f7a5c0de5022bc439d2e18d4",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 7,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ARCLK.IS",
+        "retrieved_at": "2026-11-30T15:59:59.485689Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ARCLK.IS/history/",
+        "ticker": "ARCLK"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Durables / Machinery",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ARCLK/2ed3d186f5dbbd9f03d046c873dd187b33774ac21559409779e576a220299af2",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ARCLK",
+      "version": "2ed3d186f5dbbd9f03d046c873dd187b33774ac21559409779e576a220299af2",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 12,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ECILC.IS",
+        "retrieved_at": "2026-11-30T16:00:01.626748Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ECILC.IS/history/",
+        "ticker": "ECILC"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Healthcare / Pharmaceuticals",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ECILC/7f6bc85f9f5541f3cbd2d2dacdb20fa6c5483209a67774e80b18b9850eee01ea",
+      "split_events": 1,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ECILC",
+      "version": "7f6bc85f9f5541f3cbd2d2dacdb20fa6c5483209a67774e80b18b9850eee01ea",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 7,
+      "extreme_move_dates": [],
+      "first_date": "2017-06-15",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2017-09-29",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2360,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "MAVI.IS",
+        "retrieved_at": "2026-11-30T16:00:03.738096Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/MAVI.IS/history/",
+        "ticker": "MAVI"
+      },
+      "quarantined_count": 29,
+      "raw_rows": 2389,
+      "sector": "Retail / Apparel",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/MAVI/54119125110a8710534a5eb71a5e7dc8a508e594435d88a7909498e8a41570d7",
+      "split_events": 4,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "MAVI",
+      "version": "54119125110a8710534a5eb71a5e7dc8a508e594435d88a7909498e8a41570d7",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "starts_after_requested_window",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 3,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "PETKM.IS",
+        "retrieved_at": "2026-11-30T16:00:05.965231Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/PETKM.IS/history/",
+        "ticker": "PETKM"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Petrochemicals",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/PETKM/af484c211cf6b2bf72a79912568fb396a482ead778acb5f1519440bd7d0dc6a5",
+      "split_events": 4,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "PETKM",
+      "version": "af484c211cf6b2bf72a79912568fb396a482ead778acb5f1519440bd7d0dc6a5",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 12,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "TOASO.IS",
+        "retrieved_at": "2026-11-30T16:00:07.969598Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/TOASO.IS/history/",
+        "ticker": "TOASO"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Automotive",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/TOASO/b0ca035510fb4c69671ad2d46ab960c9f67e30bb79a0d2cfb95d66756096198b",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "TOASO",
+      "version": "b0ca035510fb4c69671ad2d46ab960c9f67e30bb79a0d2cfb95d66756096198b",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 8,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "stock",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "stock",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "KRDMD.IS",
+        "retrieved_at": "2026-11-30T16:00:10.226565Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/KRDMD.IS/history/",
+        "ticker": "KRDMD"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": "Basic Metals / Steel",
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/KRDMD/63e79efdc4a8d9d59fe13414c988e044e2117e9c833fd13ec1f525cefba28457",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "KRDMD",
+      "version": "63e79efdc4a8d9d59fe13414c988e044e2117e9c833fd13ec1f525cefba28457",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 10,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "comparison",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "external_peer",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "GARAN.IS",
+        "retrieved_at": "2026-11-30T16:00:44.573108Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/GARAN.IS/history/",
+        "ticker": "GARAN"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": null,
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/GARAN/a44085105931199959b759e01da9b10267e271a595806266fa644c7b78e71375",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "GARAN",
+      "version": "a44085105931199959b759e01da9b10267e271a595806266fa644c7b78e71375",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 10,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "comparison",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2979,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "external_peer",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "ISCTR.IS",
+        "retrieved_at": "2026-11-30T16:00:46.623103Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/ISCTR.IS/history/",
+        "ticker": "ISCTR"
+      },
+      "quarantined_count": 50,
+      "raw_rows": 3029,
+      "sector": null,
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/ISCTR/2d7ddedb967733997658bbef445e3b327a39064a1328df62cf83a2c727c1abbe",
+      "split_events": 2,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "ISCTR",
+      "version": "2d7ddedb967733997658bbef445e3b327a39064a1328df62cf83a2c727c1abbe",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 0,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 62,
+      "kind": "comparison",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2021-01-22",
+        "2021-02-15",
+        "2021-02-17",
+        "2021-05-05",
+        "2021-05-11",
+        "2021-05-20",
+        "2021-05-25",
+        "2021-05-31",
+        "2021-07-05",
+        "2022-12-26",
+        "2024-02-19"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2966,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "index",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "XBANK.IS",
+        "retrieved_at": "2026-11-30T16:00:14.882789Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/XBANK.IS/history/",
+        "ticker": "XBANK"
+      },
+      "quarantined_count": 62,
+      "raw_rows": 3028,
+      "sector": null,
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25"
+      ],
+      "snapshot": "data/processed/market/XBANK/38d727d0df9abc2c53fbed7a4e53a79a3c5e3dbb7ae46c6744de535228be35a1",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "XBANK",
+      "version": "38d727d0df9abc2c53fbed7a4e53a79a3c5e3dbb7ae46c6744de535228be35a1",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XELKT"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XGIDA"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XGMYO"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XHOLD"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XILTM"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XINSA"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XKMYA"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XMADN"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XMANA"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XSGRT"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XTAST"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XTCRT"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XTEKS"
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 0,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 55,
+      "kind": "comparison",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 1
+      },
+      "observations": 2974,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "index",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "XU100.IS",
+        "retrieved_at": "2026-11-30T16:00:12.350320Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/XU100.IS/history/",
+        "ticker": "XU100"
+      },
+      "quarantined_count": 54,
+      "raw_rows": 3028,
+      "sector": null,
+      "sessions_not_in_benchmark": [],
+      "snapshot": "data/processed/market/XU100/d3dd4d1cf7f7b658049a25a92128c1f2a499de74170aff4234408d9fe783cf7b",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "XU100",
+      "version": "d3dd4d1cf7f7b658049a25a92128c1f2a499de74170aff4234408d9fe783cf7b",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XULAS"
+    },
+    {
+      "first_date": null,
+      "historical_membership_status": "UNKNOWN",
+      "kind": "comparison",
+      "last_date": null,
+      "membership_status": "UNKNOWN",
+      "observations": 0,
+      "sector": null,
+      "status": "UNAVAILABLE",
+      "ticker": "XUTEK"
+    },
+    {
+      "benchmark_alignment": "CHECKED",
+      "dividend_events": 5,
+      "extreme_move_dates": [],
+      "first_date": "2015-01-02",
+      "historical_membership_status": "UNKNOWN",
+      "index_zero_volume_marked_unknown": 0,
+      "kind": "comparison",
+      "last_date": "2026-11-23",
+      "membership_status": "UNKNOWN",
+      "missing_benchmark_sessions": [
+        "2016-01-22",
+        "2020-03-11",
+        "2022-09-06",
+        "2024-04-09"
+      ],
+      "missing_columns": [],
+      "missing_values": {
+        "adjusted_close": 0,
+        "close": 0,
+        "high": 0,
+        "low": 0,
+        "open": 0,
+        "volume": 0
+      },
+      "observations": 2978,
+      "point_in_time_eligible_before_retrieval": false,
+      "provenance": {
+        "adjustment_method": "Yahoo split-adjusted OHLC; dividend-adjusted Adj Close; auto_adjust=False; repair=False; retrieval-date vintage",
+        "currency": "TRY",
+        "kind": "external_peer",
+        "license_reference": "https://github.com/ranaroussi/yfinance#legal-stuff",
+        "mapping_reference": "Exact Yahoo symbol/exchange/type response; historical successor continuity not independently verified",
+        "provider": "yahoo_finance",
+        "provider_symbol": "YKBNK.IS",
+        "retrieved_at": "2026-11-30T16:00:48.605710Z",
+        "source_kind": "genuine_live",
+        "source_reference": "https://finance.yahoo.com/quote/YKBNK.IS/history/",
+        "ticker": "YKBNK"
+      },
+      "quarantined_count": 51,
+      "raw_rows": 3029,
+      "sector": null,
+      "sessions_not_in_benchmark": [
+        "2017-12-25",
+        "2018-12-25",
+        "2019-12-25",
+        "2020-12-25",
+        "2021-04-02",
+        "2023-12-25",
+        "2024-12-25",
+        "2025-12-25"
+      ],
+      "snapshot": "data/processed/market/YKBNK/f88f972595e9def3c082cb6e6a9a3e76c79d0f2920e46095ba188c0be50ef4b6",
+      "split_events": 0,
+      "status": "PASS_WITH_WARNINGS",
+      "ticker": "YKBNK",
+      "version": "f88f972595e9def3c082cb6e6a9a3e76c79d0f2920e46095ba188c0be50ef4b6",
+      "warnings": [
+        "historical_vintage_unverified",
+        "current_universe_survivorship_bias",
+        "corporate_actions_not_independently_verified",
+        "quarantined_source_rows"
+      ]
+    }
+  ],
+  "last_date": "2026-11-23",
+  "missing_stocks": [],
+  "partitions": {
+    "discovery": [
+      "2015-01-01",
+      "2020-12-31"
+    ],
+    "feature_policy": "trailing_only_fit_on_discovery",
+    "horizons": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      60,
+      120
+    ],
+    "label_policy": "outcome_must_mature_within_same_partition",
+    "purge_sessions": 120,
+    "shuffle": false,
+    "test": [
+      "2024-01-01",
+      "2026-11-23"
+    ],
+    "validation": [
+      "2021-01-01",
+      "2023-12-31"
+    ],
+    "version": "phase02-v1"
+  },
+  "phase_status": "PARTIAL",
+  "provider_attempts": [
+    {
+      "file": "ASELS.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "ASELSAN Elektronik Sanayi ve Ticaret Anonim Sirketi",
+        "symbol": "ASELS.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:10.856337+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ASELS.IS/history/",
+      "status": "acquired",
+      "symbol": "ASELS.IS",
+      "ticker": "ASELS"
+    },
+    {
+      "file": "TUPRS.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "T\u00fcrkiye Petrol Rafinerileri A.S.",
+        "symbol": "TUPRS.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:12.877220+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TUPRS.IS/history/",
+      "status": "acquired",
+      "symbol": "TUPRS.IS",
+      "ticker": "TUPRS"
+    },
+    {
+      "file": "BIMAS.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2005-07-22 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "BIM Birlesik Magazalar A.S.",
+        "symbol": "BIMAS.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:14.973788+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/BIMAS.IS/history/",
+      "status": "acquired",
+      "symbol": "BIMAS.IS",
+      "ticker": "BIMAS"
+    },
+    {
+      "file": "THYAO.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "T\u00fcrk Hava Yollari Anonim Ortakligi",
+        "symbol": "THYAO.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:16.953236+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/THYAO.IS/history/",
+      "status": "acquired",
+      "symbol": "THYAO.IS",
+      "ticker": "THYAO"
+    },
+    {
+      "file": "AKBNK.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Akbank T.A.S.",
+        "symbol": "AKBNK.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:19.022647+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/AKBNK.IS/history/",
+      "status": "acquired",
+      "symbol": "AKBNK.IS",
+      "ticker": "AKBNK"
+    },
+    {
+      "file": "KCHOL.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Ko\u00e7 Holding A.S.",
+        "symbol": "KCHOL.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:21.052553+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/KCHOL.IS/history/",
+      "status": "acquired",
+      "symbol": "KCHOL.IS",
+      "ticker": "KCHOL"
+    },
+    {
+      "file": "EREGL.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Eregli Demir ve \u00c7elik Fabrikalari T.A.S.",
+        "symbol": "EREGL.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:23.115503+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/EREGL.IS/history/",
+      "status": "acquired",
+      "symbol": "EREGL.IS",
+      "ticker": "EREGL"
+    },
+    {
+      "file": "TCELL.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-07-12 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Turkcell Iletisim Hizmetleri A.S.",
+        "symbol": "TCELL.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:25.105370+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TCELL.IS/history/",
+      "status": "acquired",
+      "symbol": "TCELL.IS",
+      "ticker": "TCELL"
+    },
+    {
+      "file": "CCOLA.csv",
+      "kind": "stock",
+      "normalization_status": "INVESTIGATE",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Coca-Cola I\u00e7ecek Anonim Sirketi",
+        "symbol": "CCOLA.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:27.095416+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/CCOLA.IS/history/",
+      "status": "acquired",
+      "symbol": "CCOLA.IS",
+      "ticker": "CCOLA"
+    },
+    {
+      "file": "MGROS.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Migros Ticaret A.S.",
+        "symbol": "MGROS.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:29.115028+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/MGROS.IS/history/",
+      "status": "acquired",
+      "symbol": "MGROS.IS",
+      "ticker": "MGROS"
+    },
+    {
+      "file": "SASA.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Sasa Polyester Sanayi A.S.",
+        "symbol": "SASA.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:31.145398+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/SASA.IS/history/",
+      "status": "acquired",
+      "symbol": "SASA.IS",
+      "ticker": "SASA"
+    },
+    {
+      "file": "TRALT.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2010-02-12 09:30:00+02:00",
+        "instrumentType": "EQUITY",
+        "longName": "Turk Altin Isletmeleri A.S.",
+        "symbol": "TRALT.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:33.272291+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TRALT.IS/history/",
+      "status": "acquired",
+      "symbol": "TRALT.IS",
+      "ticker": "TRALT"
+    },
+    {
+      "file": "FROTO.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Ford Otomotiv Sanayi A.S.",
+        "symbol": "FROTO.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:35.330336+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/FROTO.IS/history/",
+      "status": "acquired",
+      "symbol": "FROTO.IS",
+      "ticker": "FROTO"
+    },
+    {
+      "file": "ENKAI.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2002-07-29 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Enka Insaat ve Sanayi A.S.",
+        "symbol": "ENKAI.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:37.452331+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ENKAI.IS/history/",
+      "status": "acquired",
+      "symbol": "ENKAI.IS",
+      "ticker": "ENKAI"
+    },
+    {
+      "file": "PGSUS.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2013-04-26 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Pegasus Hava Tasimaciligi Anonim Sirketi",
+        "symbol": "PGSUS.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:39.438976+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/PGSUS.IS/history/",
+      "status": "acquired",
+      "symbol": "PGSUS.IS",
+      "ticker": "PGSUS"
+    },
+    {
+      "file": "MPARK.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2018-02-13 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "MLP Saglik Hizmetleri A.S.",
+        "symbol": "MPARK.IS"
+      },
+      "raw_rows": 2216,
+      "retrieved_at": "2026-11-30T15:59:41.371985+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/MPARK.IS/history/",
+      "status": "acquired",
+      "symbol": "MPARK.IS",
+      "ticker": "MPARK"
+    },
+    {
+      "file": "EKGYO.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2010-12-02 09:30:00+02:00",
+        "instrumentType": "EQUITY",
+        "longName": "Emlak Konut Gayrimenkul Yatirim Ortakligi A.S.",
+        "symbol": "EKGYO.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:43.325681+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/EKGYO.IS/history/",
+      "status": "acquired",
+      "symbol": "EKGYO.IS",
+      "ticker": "EKGYO"
+    },
+    {
+      "file": "GUBRF.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "G\u00fcbre Fabrikalari T\u00fcrk Anonim Sirketi",
+        "symbol": "GUBRF.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:45.390314+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/GUBRF.IS/history/",
+      "status": "acquired",
+      "symbol": "GUBRF.IS",
+      "ticker": "GUBRF"
+    },
+    {
+      "file": "TURSG.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "T\u00fcrkiye Sigorta A.S.",
+        "symbol": "TURSG.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:47.441810+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TURSG.IS/history/",
+      "status": "acquired",
+      "symbol": "TURSG.IS",
+      "ticker": "TURSG"
+    },
+    {
+      "file": "ENJSA.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2018-02-08 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Enerjisa Enerji A.S.",
+        "symbol": "ENJSA.IS"
+      },
+      "raw_rows": 2219,
+      "retrieved_at": "2026-11-30T15:59:49.374967+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ENJSA.IS/history/",
+      "status": "acquired",
+      "symbol": "ENJSA.IS",
+      "ticker": "ENJSA"
+    },
+    {
+      "file": "TTKOM.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2008-05-15 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "T\u00fcrk Telekom\u00fcnikasyon Anonim Sirketi",
+        "symbol": "TTKOM.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:51.355853+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TTKOM.IS/history/",
+      "status": "acquired",
+      "symbol": "TTKOM.IS",
+      "ticker": "TTKOM"
+    },
+    {
+      "file": "OYAKC.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "OYAK \u00c7imento Fabrikalari A.S.",
+        "symbol": "OYAKC.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:53.487618+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/OYAKC.IS/history/",
+      "status": "acquired",
+      "symbol": "OYAKC.IS",
+      "ticker": "OYAKC"
+    },
+    {
+      "file": "AKSEN.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2010-05-21 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Aksa Enerji \u00dcretim A.S.",
+        "symbol": "AKSEN.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:55.451223+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/AKSEN.IS/history/",
+      "status": "acquired",
+      "symbol": "AKSEN.IS",
+      "ticker": "AKSEN"
+    },
+    {
+      "file": "ISMEN.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2007-05-22 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Is Yatirim Menkul Degerler Anonim Sirketi",
+        "symbol": "ISMEN.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:57.504583+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ISMEN.IS/history/",
+      "status": "acquired",
+      "symbol": "ISMEN.IS",
+      "ticker": "ISMEN"
+    },
+    {
+      "file": "ARCLK.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Ar\u00e7elik Anonim Sirketi",
+        "symbol": "ARCLK.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T15:59:59.485689+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ARCLK.IS/history/",
+      "status": "acquired",
+      "symbol": "ARCLK.IS",
+      "ticker": "ARCLK"
+    },
+    {
+      "file": "ECILC.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "EIS Eczacibasi Ila\u00e7, Sinai ve Finansal Yatirimlar Sanayi ve Ticaret A.S.",
+        "symbol": "ECILC.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:01.626748+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ECILC.IS/history/",
+      "status": "acquired",
+      "symbol": "ECILC.IS",
+      "ticker": "ECILC"
+    },
+    {
+      "file": "MAVI.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2017-06-15 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Mavi Giyim Sanayi ve Ticaret A.S.",
+        "symbol": "MAVI.IS"
+      },
+      "raw_rows": 2389,
+      "retrieved_at": "2026-11-30T16:00:03.738096+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/MAVI.IS/history/",
+      "status": "acquired",
+      "symbol": "MAVI.IS",
+      "ticker": "MAVI"
+    },
+    {
+      "file": "PETKM.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Petkim Petrokimya Holding Anonim Sirketi",
+        "symbol": "PETKM.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:05.965231+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/PETKM.IS/history/",
+      "status": "acquired",
+      "symbol": "PETKM.IS",
+      "ticker": "PETKM"
+    },
+    {
+      "file": "TOASO.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Tofas T\u00fcrk Otomobil Fabrikasi Anonim Sirketi",
+        "symbol": "TOASO.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:07.969598+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/TOASO.IS/history/",
+      "status": "acquired",
+      "symbol": "TOASO.IS",
+      "ticker": "TOASO"
+    },
+    {
+      "file": "KRDMD.csv",
+      "kind": "stock",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Kardemir Karab\u00fck Demir \u00c7elik Sanayi Ve Ticaret A.S.",
+        "symbol": "KRDMD.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:10.226565+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/KRDMD.IS/history/",
+      "status": "acquired",
+      "symbol": "KRDMD.IS",
+      "ticker": "KRDMD"
+    },
+    {
+      "file": "XU100.csv",
+      "kind": "index",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "1997-07-01 09:30:00+03:00",
+        "instrumentType": "INDEX",
+        "longName": "BIST 100",
+        "symbol": "XU100.IS"
+      },
+      "raw_rows": 3028,
+      "retrieved_at": "2026-11-30T16:00:12.350320+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/XU100.IS/history/",
+      "status": "acquired",
+      "symbol": "XU100.IS",
+      "ticker": "XU100"
+    },
+    {
+      "file": "XBANK.csv",
+      "kind": "index",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "1997-01-02 09:30:00+02:00",
+        "instrumentType": "INDEX",
+        "longName": "BIST BANKA",
+        "symbol": "XBANK.IS"
+      },
+      "raw_rows": 3028,
+      "retrieved_at": "2026-11-30T16:00:14.882789+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/XBANK.IS/history/",
+      "status": "acquired",
+      "symbol": "XBANK.IS",
+      "ticker": "XBANK"
+    },
+    {
+      "error": "$XHOLD.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XHOLD.IS",
+      "ticker": "XHOLD"
+    },
+    {
+      "error": "$XULAS.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XULAS.IS",
+      "ticker": "XULAS"
+    },
+    {
+      "error": "$XTCRT.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XTCRT.IS",
+      "ticker": "XTCRT"
+    },
+    {
+      "error": "$XKMYA.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XKMYA.IS",
+      "ticker": "XKMYA"
+    },
+    {
+      "error": "$XGIDA.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XGIDA.IS",
+      "ticker": "XGIDA"
+    },
+    {
+      "error": "$XILTM.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XILTM.IS",
+      "ticker": "XILTM"
+    },
+    {
+      "error": "$XMANA.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XMANA.IS",
+      "ticker": "XMANA"
+    },
+    {
+      "error": "$XELKT.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XELKT.IS",
+      "ticker": "XELKT"
+    },
+    {
+      "error": "$XTAST.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XTAST.IS",
+      "ticker": "XTAST"
+    },
+    {
+      "error": "$XSGRT.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XSGRT.IS",
+      "ticker": "XSGRT"
+    },
+    {
+      "error": "$XGMYO.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XGMYO.IS",
+      "ticker": "XGMYO"
+    },
+    {
+      "error": "$XTEKS.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XTEKS.IS",
+      "ticker": "XTEKS"
+    },
+    {
+      "error": "$XINSA.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XINSA.IS",
+      "ticker": "XINSA"
+    },
+    {
+      "error": "$XMADN.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XMADN.IS",
+      "ticker": "XMADN"
+    },
+    {
+      "error": "$XUTEK.IS: possibly delisted; no price data found  (1d 2015-01-01 -> 2026-11-24)",
+      "error_type": "YFPricesMissingError",
+      "kind": "index",
+      "status": "unavailable",
+      "symbol": "XUTEK.IS",
+      "ticker": "XUTEK"
+    },
+    {
+      "file": "GARAN.csv",
+      "kind": "external_peer",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Turkiye Garanti Bankasi A.S.",
+        "symbol": "GARAN.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:44.573108+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/GARAN.IS/history/",
+      "status": "acquired",
+      "symbol": "GARAN.IS",
+      "ticker": "GARAN"
+    },
+    {
+      "file": "ISCTR.csv",
+      "kind": "external_peer",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2007-12-31 09:30:00+02:00",
+        "instrumentType": "EQUITY",
+        "longName": "T\u00fcrkiye Is Bankasi A.S.",
+        "symbol": "ISCTR.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:46.623103+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/ISCTR.IS/history/",
+      "status": "acquired",
+      "symbol": "ISCTR.IS",
+      "ticker": "ISCTR"
+    },
+    {
+      "file": "YKBNK.csv",
+      "kind": "external_peer",
+      "normalization_status": "PASS_WITH_WARNINGS",
+      "provider_metadata": {
+        "currency": "TRY",
+        "exchangeName": "IST",
+        "exchangeTimezoneName": "Europe/Istanbul",
+        "firstTradeDate": "2000-05-10 09:30:00+03:00",
+        "instrumentType": "EQUITY",
+        "longName": "Yapi ve Kredi Bankasi A.S.",
+        "symbol": "YKBNK.IS"
+      },
+      "raw_rows": 3029,
+      "retrieved_at": "2026-11-30T16:00:48.605710+00:00",
+      "source_reference": "https://finance.yahoo.com/quote/YKBNK.IS/history/",
+      "status": "acquired",
+      "symbol": "YKBNK.IS",
+      "ticker": "YKBNK"
+    }
+  ],
+  "quality_counts": {
+    "INVESTIGATE": 1,
+    "PASS_WITH_WARNINGS": 34,
+    "UNAVAILABLE": 15
+  },
+  "remaining_blockers": [
+    "Current and historical BIST membership not fully verified; frozen 2026 cohort has survivorship bias.",
+    "Historical vintage/publication timestamps and corporate actions lack independent verification.",
+    "Most simplified sectors lack a sufficiently broad verified comparison basket.",
+    "Extreme price changes require review; affected histories blocked by default loader."
+  ],
+  "required_stocks": 30,
+  "sector_coverage": [
+    {
+      "acquired_members": [
+        "FROTO",
+        "TOASO"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "FROTO",
+        "TOASO"
+      ],
+      "sector": "Automotive"
+    },
+    {
+      "acquired_members": [
+        "AKBNK"
+      ],
+      "available_sector_indices": [
+        "XBANK"
+      ],
+      "comparison_status": "AVAILABLE",
+      "external_peers": [
+        "GARAN",
+        "ISCTR",
+        "YKBNK"
+      ],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 3,
+      "required_members": [
+        "AKBNK"
+      ],
+      "sector": "Banking"
+    },
+    {
+      "acquired_members": [
+        "EREGL",
+        "KRDMD"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "EREGL",
+        "KRDMD"
+      ],
+      "sector": "Basic Metals / Steel"
+    },
+    {
+      "acquired_members": [
+        "ISMEN"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "ISMEN"
+      ],
+      "sector": "Brokerage / Capital Markets"
+    },
+    {
+      "acquired_members": [
+        "OYAKC"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "OYAKC"
+      ],
+      "sector": "Cement"
+    },
+    {
+      "acquired_members": [
+        "GUBRF"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "GUBRF"
+      ],
+      "sector": "Chemicals / Fertilizer"
+    },
+    {
+      "acquired_members": [
+        "SASA"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "SASA"
+      ],
+      "sector": "Chemicals / Plastics"
+    },
+    {
+      "acquired_members": [
+        "ENKAI"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "ENKAI"
+      ],
+      "sector": "Construction"
+    },
+    {
+      "acquired_members": [
+        "ARCLK"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "ARCLK"
+      ],
+      "sector": "Durables / Machinery"
+    },
+    {
+      "acquired_members": [
+        "AKSEN",
+        "ENJSA"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "ENJSA",
+        "AKSEN"
+      ],
+      "sector": "Electric Utilities"
+    },
+    {
+      "acquired_members": [
+        "CCOLA"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "CCOLA"
+      ],
+      "sector": "Food & Beverage"
+    },
+    {
+      "acquired_members": [
+        "MPARK"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "MPARK"
+      ],
+      "sector": "Healthcare"
+    },
+    {
+      "acquired_members": [
+        "ECILC"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "ECILC"
+      ],
+      "sector": "Healthcare / Pharmaceuticals"
+    },
+    {
+      "acquired_members": [
+        "KCHOL"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "KCHOL"
+      ],
+      "sector": "Holding / Investment"
+    },
+    {
+      "acquired_members": [
+        "TURSG"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "TURSG"
+      ],
+      "sector": "Insurance"
+    },
+    {
+      "acquired_members": [
+        "TRALT"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "TRALT"
+      ],
+      "sector": "Mining"
+    },
+    {
+      "acquired_members": [
+        "PETKM"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "PETKM"
+      ],
+      "sector": "Petrochemicals"
+    },
+    {
+      "acquired_members": [
+        "TUPRS"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "TUPRS"
+      ],
+      "sector": "Petroleum / Refining"
+    },
+    {
+      "acquired_members": [
+        "EKGYO"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "EKGYO"
+      ],
+      "sector": "Real Estate Investment Trust"
+    },
+    {
+      "acquired_members": [
+        "MAVI"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "MAVI"
+      ],
+      "sector": "Retail / Apparel"
+    },
+    {
+      "acquired_members": [
+        "BIMAS",
+        "MGROS"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "BIMAS",
+        "MGROS"
+      ],
+      "sector": "Retail Trade"
+    },
+    {
+      "acquired_members": [
+        "ASELS"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "INSUFFICIENT_PEERS",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 0,
+      "required_members": [
+        "ASELS"
+      ],
+      "sector": "Technology / Defense"
+    },
+    {
+      "acquired_members": [
+        "TCELL",
+        "TTKOM"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "TCELL",
+        "TTKOM"
+      ],
+      "sector": "Telecommunications"
+    },
+    {
+      "acquired_members": [
+        "PGSUS",
+        "THYAO"
+      ],
+      "available_sector_indices": [],
+      "comparison_status": "SPARSE_ONE_OTHER_PEER",
+      "external_peers": [],
+      "historical_peer_membership": "UNVERIFIED",
+      "minimum_other_peers": 1,
+      "required_members": [
+        "THYAO",
+        "PGSUS"
+      ],
+      "sector": "Transportation / Airlines"
+    }
+  ],
+  "synthetic_observations": 0,
+  "universe_sha256": "9da24ac561c4440b613098c4efef8b23787aeba1fd7e77c6db6734fe83677f34"
+}

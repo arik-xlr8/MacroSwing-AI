@@ -1,4 +1,59 @@
+# Final submission traceability checkpoint
+
+M38?M40 and roadmap15:21-page report, source/environment archive, separate private Mac cache, classroom guide and exact section36 mapping are delivered; see [FINAL_DELIVERABLES_INDEX](../FINAL_DELIVERABLES_INDEX.md). M27?M35 corrections preserve original records, separate provider readiness/execution, display deterministic committed numbers and propagate explicit horizons.291 final tests and actual extracted-copy MCP/replay/UI checks pass. M33 genuine human acceptance and native Mac/classroom execution remain pending. M03?M06/M09?M11/M16?M21/M23?M26 limitations remain as individually documented; speech BLOCKED, no supported patterns/candidates. Package rights exclusions and source-only reproduction limits are explicit. Historical matrix identifiers below remain unchanged.
+
 # Assignment requirements and traceability
+
+## Phase 07 application checkpoint — 30 November 2026
+
+Original identifiers are retained; user execution Phase 07 does not rename original roadmap 07. [UI acceptance](ui_acceptance.md) and [actual verification](../reports/ui07/verification.json) supersede prior UI-future statements.
+
+| IDs | Application evidence | Remaining limits |
+|---|---|---|
+| M02–M04, X04 | Artifact-derived dashboard; all 30 stock selections; source/quality/adjustment and date warnings; CCOLA retained and blocked | Historical membership/vintages unchanged |
+| M06–M18, M37 | Pattern, technical, sector, quarterly/disclosure and macro views; seven horizon controls; chronological/event tables | No new statistical support, peer data, financial statements or release proof |
+| M19–M21 | Genuine timestamped news and source references; explicit speech approval/STT blocker | No transcript or actual STT fabricated |
+| M22–M26, X05 | Existing-engine custom capital/cost/horizon/partition simulations, curves/trades/B&H/XU100, cached cost and A–E comparisons | Only frozen covered strategies; C–E eligibility and historical-actionability blocks remain |
+| M27–M32, R01–R02, X06 | UI calls actual async MCP harness; progress/roles/tools/evidence displayed; compact model fact selection passes unchanged validator | One representative live backend and UI success, not general reliability; remote inference unverified |
+| M33–M35 | Working review controls, append-only revisions and exact replay; all three review mutations tested in isolated synthetic fixtures | Genuine human reviews remain pending; local trusted reviewer identity |
+| M36, R04 | Corrected actual A–E measurements displayed with null denominators and quarantined output limits | No fabricated numerical hallucination rate, costs or review benefits |
+| M38, M40, product portability requirement | Four launchers, native-env instructions, actual Windows setup/server, relocation with non-ASCII path, offline demo | Native Mac and visual browser QA pending; final report/packaging not started |
+| M01, M41 | Educational notices; no brokers/orders; zero verified candidates and data limitations visible | Preserved |
+
+## Agent integration checkpoint — 30 November 2026
+
+Original IDs and owners are preserved. This supersedes earlier future-work statements for MCP/harness. See [acceptance](agent_acceptance.md) and [verification](../reports/agent06/verification.json).
+
+| IDs | Implemented evidence | Remaining status |
+|---|---|---|
+| M02, M27, T01–T15 | Official stdio discovery/invocation; 15 original tools and two extensions; real client tests | Bounded cached/predefined adapters; arbitrary dataframes/configurations remain partial |
+| R01, R02, R05, X06 | Six roles; remote/local/offline providers; genuine Ollama inference | Remote live inference unverified; model grounding partial, safe fallback used |
+| M28 | All 17 states, mandatory tools, role permissions, budgets and safe termination | Normal cases wait for real human review |
+| M29, M34, M35 | Temporal artifacts, procedural rules/code hashes, SQLite revisions, call/results and exact replay | Local storage; remote authentication and stochastic equivalence not claimed |
+| M30 | Observed/committed split; ID/path/value/action validation; labelled explanations | Retrospective evidence cannot certify historical availability |
+| M31, M32, M22 | Preserved data/vintage gates, finite actions and zero candidate eligibility | Missing source/publication/context evidence remains unresolved |
+| M33 | Four review statuses with rationale, synthetic fixture tests | All genuine reviews pending; no fake approvals |
+| M36 | Ten live matched A–E cells; tool/claim/latency measurements and E replay | No numeric claims: numeric rate null; costs, stochastic repeatability and human benefits unmeasured |
+| M37, M38, M39 | Five genuine cases and reports; 262 passing tests | UI, launchers, native Mac and final delivery pending |
+| M01, M41 | Educational-only; no orders, fabricated data or unsupported candidates | Preserved |
+
+## MR03 implementation evidence (user execution Phase 03, 30 November 2026)
+
+The original owning phase numbers below are preserved. MR03 is the explicitly authorized prioritized market-research workstream. [Acceptance](mr03_acceptance.md), [methodology](mr03_methodology.md), generated `reports/mr03/` and `tests/test_market_research.py` / `tests/test_research_artifacts.py` provide evidence. “Implemented” here refers to this scoped retrospective layer, not completion of every downstream obligation.
+
+| Existing IDs | MR03 evidence and remaining obligation |
+|---|---|
+| M01–M04, X03–X04 | Genuine pinned local snapshots, fixed roster including blocked CCOLA, immutable provenance, no broker/paid requests. Historical membership/vintage and missing comparison coverage remain unresolved. |
+| M07–M08; T03, T05 | `technical/engine.py`: required indicator families, explicit seeds/warm-ups/gap resets, causal confirmed clustered zones, returns/activity/distance features. Turnover only a labeled source-price-volume proxy. |
+| M09–M10; T06 | `sector/relative.py`: leave-subject-out peers, minimum peer count, multi-window lag/ranks, XBANK, simple/stabilized catch-up, forward outcomes. Fundamentals/macro structural classification remains pending; 23 sector labels insufficient. |
+| M11; T07 | `patterns/rules.py`, `patterns/research.py`: finite weekday/sequence rules, holiday handling, unconditional and chronological comparisons. Sector-wide calendar strategies and cost-adjusted execution remain later work. |
+| M12–M14; T04 | `technical/events.py`: all eight families, confirmation timestamps and context, trailing counts, separate 1/3/5/10/20/60/120-session outcomes and failures. Recent-vintage inputs cannot establish historically actionable decisions. |
+| M15, M37, O02, R03 | Combined/single comparisons, distributions, annual/regime diagnostics, block resampling and multiple-testing adjustments; unverified patterns remain visible. Diagnostic uncertainty is not proof of true strategy profitability. |
+| M27; T03–T07 | Reusable calculation/query functions and CLI implemented; actual MCP transport/protocol tests remain Phase 12. |
+| M05–M06, M16–M18 and later integration/risk/backtest requirements | Not implemented by this workstream. No accidental claim that these prerequisites or the full state-machine workflow are satisfied. |
+| Approved product vision extension | Six bounded medium/long hypotheses, 20/60/120-session results, machine-readable registries, evidence ordering, offline replay and portable paths. UI/LLM/launchers deferred; native macOS run untested. |
+
+The unchanged source requirement matrix follows.
 
 Source of record: [CSE-481 assignment](assignment.pdf), 16 physical PDF pages. Page and section numbers below refer to that file. Each row identifies an obligation or a related set verified together, with owning implementation phases. The fifteen MCP contracts have individual identifiers under M27. A phase assignment describes future work, not implementation status. The [roadmap](roadmap.md) maps phases back to the identifiers.
 
@@ -74,7 +129,7 @@ Source of record: [CSE-481 assignment](assignment.pdf), 16 physical PDF pages. P
 |---|---|---|---|
 | X01 | 01 | Project brief §§5–10, 12–15 | Package a typed Python src foundation with validated YAML, provenance, missingness, distinct times, offline tests, permanent rules and documentation. Leave provider credentials and later algorithms out of the foundation. |
 | X02 | 03, 10, 11 | Project brief §§2–3, 11 | Study global and Turkish regimes separately. Test expansion, late cycle, contraction, recovery and uncertain labels against subsequent results, without assuming the sign of rate effects. |
-| X03 | 03, 10, 11 | Project brief §3 | Proposed research scales: macro 3–12 months, swing 5–60 sessions and entry timing 1–10 sessions. Consider a supplementary 120-session horizon independently of the required windows. |
+| X03 | 02, 03, 10, 11 | Project brief §3; authorized Phase 02 recovery request | Research scales: macro 3–12 months, swing 5–60 sessions and entry timing 1–10 sessions. Phase 02 prepares 1/3/5/10/20/60/120-session storage and chronological configuration; computation and verification remain in later phases. |
 | X04 | 02, 05 | Project brief §8 | Model fixed roster, dated membership metadata, external sector benchmarks and external peer sets separately. Disclose sparse peer coverage and survivorship limitations. |
 | X05 | 10, 11, 14 | Project brief §§2, 11 | Measure incremental sector and macro value in matched strategy comparisons, especially D versus C and E versus D. Keep calendar and reversal studies independently testable. |
 | X06 | 12, 14 | Project brief §§5, 7, 14 | Keep provider-independent LLM and presentation interfaces. OpenAI/Ollama are future adapter options. Dashboard and API depend on verified read models. Frontend selection is open. |
@@ -165,3 +220,34 @@ Each M27 tool is assigned to Phase 12. PDF pp. 9–10 §22 defines its interface
 17. `LOG_AND_CLOSE`
 
 Section 16 permits choices of contextual sources. Sections 29 and 35–36 require the contextual variant, layer and integration report. R04 records the suggested metrics for the required experiment. The thirty-plus features and seven evidence items on p. 11 are examples, not mandatory counts or precomputed results.
+
+
+## Contextual workstream implementation checkpoint ? 30 November 2026
+
+Original roadmap identifiers are unchanged. See [18-part acceptance](context_acceptance.md) for evidence and the latest run pointer for actual output.
+
+| IDs | Implemented evidence | Remaining status |
+|---|---|---|
+| M05, M06, X02, X03 | Seven genuine macro series, separate domestic/global regimes, publication/effective/retrieval/vintage fields, strict/as-of guards, exploratory regime/event summaries | PARTIAL: historical releases/vintages and full economic-cycle interpretation unresolved |
+| M16, M17, M18, R06 | Ten THYAO issuer reports, YTD/quarter and QoQ/YoY metrics, banking exclusions, disclosure-aligned 1/5/20/60/120 outcomes | PARTIAL: 29 companies, Fintables exports, EBITDA/valuations, valid sector basket and vintage verification missing |
+| M19, M20 | Three genuine Fed releases with stated publication clocks, provenance and fact/claim/opinion distinction | PARTIAL: broader company and event coverage missing |
+| M21 | Approval-gated local STT wrapper, separate transcript importer, segment provenance and unverified numerical claims | BLOCKED: no approved media; actual recognition untested |
+| M27, T08?T12 | Deterministic Python services and tested input/time validation | Service-ready only; MCP transport remains phase 12 |
+| M30, M31, M32 | Observed/committed context, numerical-output hash binding and inherited-block preservation; actual safe-failure artifact | Full stateful harness/risk workflow remains phase 13 |
+| M37, M38, M39 | Genuine Scenario 4 and macro/context artifacts, dictionary, source/extraction audits, immutable replay | This authorized subset only; final delivery still incomplete |
+| M01, M02, M41 | Educational-only calculation/reporting, no broker/real funds, no profitable/causal/OOS conclusions from these exploratory means | Preserved |
+
+## Execution workstream checkpoint — 30 November 2026
+
+Original IDs and owning phases are retained. [Backtest acceptance](backtest_acceptance.md) and [dictionary](backtest_dictionary.md) provide computed evidence and precise limits.
+
+| IDs | Implemented evidence | Remaining status |
+|---|---|---|
+| M22, M23 | Frozen serializable specs, named MR03 rules, seven horizons, cumulative A–E definitions; 450 attempts with explicit missing prerequisites and enumerated actions | Authorized exploratory implementation complete; full-context C–E effects remain blocked |
+| M24, M25 | Next-open execution, shared cash, fixed exits, fees/slippage, missing-price/terminal policies, mandatory metrics, B&H/XU100/XBANK comparisons and costs | Strict historical execution remains unverified; price/total-return and exposure differences disclosed |
+| M26, M09–M11, M15 | Discovery/validation/test, 120+1 trailing purge, no cross-partition planned exits, retrospective regime summaries, genuine reversal/multiday/momentum/catch-up runs | No newly unseen holdout, new statistical support, full calendar ablation or all-universe strategy validation |
+| M17, M18, M23, X02, X05 | Verified-evidence prerequisites for fundamentals/macro/news/speech; genuine AKBNK A/B comparison; inherited context timing checks | Fundamental, D/C and E/D incremental execution effects not evaluable; no favorable imputation |
+| M27, T13, T14 | `run_backtest` and backtest `check_data_quality`; supporting `calculate_performance` and `generate_strategy_variants`; structured registry/log outputs | Deterministic Python services only; full analysis-bundle contract, MCP transport and state-specific access remain phases 12/13 |
+| M31, M32 | CCOLA/strict-vintage/future-context hard blocks; candidate eligibility false; machine-readable rejection reasons and immutable code/source/output hashes | Full stateful risk/evidence workflow and human review pending |
+| M37, M38, M39, X03 | 324 genuine executions, six reports, 20 immutable artifacts, classroom example, dictionary, all seven horizons and offline reproducibility | Bounded subset; final delivery, native Mac, all original scenario coverage and human-reviewed demonstration remain open |
+| M01, M02, M41 | No brokerage, real funds, personalized advice, fabricated financial values or LLM arithmetic; no candidate promotion from positive returns | Preserved |

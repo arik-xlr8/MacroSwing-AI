@@ -1,0 +1,11 @@
+{
+  "schema": "context-research-v1",
+  "research_mode": "EXPLORATORY_RETROSPECTIVE",
+  "macro": {"fx_sessions": 20, "fx_threshold": 0.02, "rate_days": 90, "high_inflation": 20.0, "inflation_trend_threshold": 0.1},
+  "horizons": [1, 3, 5, 10, 20, 60, 120],
+  "fundamental_horizons": [1, 5, 20, 60, 120],
+  "minimum_descriptive_sample": 20,
+  "hypotheses": ["revenue_and_profit_improve", "cashflow_improves", "leverage_declines", "improvement_weak_technicals", "improvement_stabilization", "deterioration_strong_momentum"],
+  "independent_holdout": false,
+  "rationale": "Fixed interpretable exploratory thresholds. MR03 test outcomes already inspected; no new OOS claim."
+}

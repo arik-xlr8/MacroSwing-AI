@@ -1,5 +1,6 @@
 """Offline checks against the instructor's PDF, including the complete section 5 table."""
 
+from datetime import date
 from pathlib import Path
 from shutil import copytree
 
@@ -50,7 +51,7 @@ def test_all_templates_and_pdf_roster():
     actual = [(s.ticker, s.yahoo_symbol, s.sector.label) for s in config.universe.stocks]
     assert actual == expected
     assert len({row[0] for row in actual}) == len(actual) == 30
-    assert config.market.start_date is None
+    assert config.market.start_date == date(2015, 1, 1)
     assert config.backtest.reversal_days == (1, 3, 5, 10)
     assert config.backtest.catch_up_days == (5, 10, 20)
     assert config.backtest.disclosure_days == (1, 5, 20)

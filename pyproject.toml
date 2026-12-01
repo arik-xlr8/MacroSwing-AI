@@ -12,6 +12,10 @@ dependencies = ["pydantic>=2.12,<3", "PyYAML>=6,<7"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+market = ["yfinance==1.8.0", "pandas>=2.2,<4", "pyarrow>=18,<27", "tzdata>=2025"]
+context = ["pandas>=2.2,<4", "pyarrow>=18,<27", "tzdata>=2025", "requests>=2.32,<3", "beautifulsoup4>=4.12,<5", "pypdf>=7,<8"]
+agents = ["mcp==1.30.0", "httpx>=0.27,<1", "python-dotenv>=1.2,<2"]
+ui = ["streamlit==1.67.0", "plotly==6.9.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

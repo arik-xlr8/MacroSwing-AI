@@ -1,6 +1,12 @@
 # Research methodology
 
-**Research question.** Does integrating macroeconomic regime analysis and sector rotation improve the historical risk-adjusted performance of swing trading strategies in BIST 100 stocks?
+**30 November 2026 update:** [MR03 methodology](mr03_methodology.md) specifies the implemented technical/event/sector engine, fixed search space, partition purging, overlap-aware diagnostics, BH/BY correction and frozen pre-test selection. These controls now run on genuine cached data. The phase-specific statements below preserve the earlier research plan; they do not imply macro, portfolio simulation or historical-vintage verification is complete.
+
+**Research vision.** Discover recurring historical BIST financial patterns and investigate whether they remain statistically and financially meaningful in unseen periods. Study sector rotation and laggard catch-up, weekday and multi-day sequences, combined technical conditions, publicly disclosed fundamental improvements, macro context, and persistence or deterioration across regimes. Medium- and long-horizon educational simulations extend the instructor's short-horizon studies. AI explains verified experiments; it does not invent financial facts or directly predict prices without evidence.
+
+Phase 02 freezes provisional chronological discovery (2015–2020), validation (2021–2023) and test (2024–2026-11-23) windows in `configs/research_partitions.yaml`, before pattern inspection. Authorized horizons are 1/3/5/10/20/60/120 trading sessions. Later engines must exclude outcomes crossing partition boundaries, purge at least 120 sessions when fitting on overlapping labels, use trailing features, and fit transforms on discovery only. Tests are never shuffled. A configuration and boundary predicate do not implement a backtest: actual enforcement belongs to the later engines and remains unverified here.
+
+Only real source bars enter coverage reports. Missing sessions must be exposed on an explicit trading calendar, never compressed into a shorter apparent horizon or filled with invented prices. Today's adjusted history is a retrospective vintage; exact historical availability remains unverified and the as-of reader blocks earlier decisions. No historical strategy result is claimed in Phase 02.
 
 ## Four required studies
 

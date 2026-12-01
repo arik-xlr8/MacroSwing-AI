@@ -16,3 +16,14 @@ __pycache__/
 /data/cache/*
 !/data/*/.gitkeep
 .ipynb_checkpoints/
+/data/memory/
+/.venv-mac/
+
+# Local research runs may embed third-party datasets and decision histories.
+# Curated distributable reports and archives live in FINAL_SUBMISSION/.
+/reports/*/
+/submission_staging/
+/tmp/
+/BIST_Intelligence_Mac_Presentation.zip
+# Preserve the duplicate instructor handout locally; docs/assignment.pdf is tracked.
+/Engineering Economics Project_2026_CSE-481 (1).pdf

@@ -1,0 +1,40 @@
+version: market-research-v1
+technical:
+  sma_period: 20
+  trend_period: 60
+  ema_period: 20
+  rsi_period: 14
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+  bollinger_period: 20
+  bollinger_sigma: 2.0
+  atr_period: 14
+  kama_period: 10
+  kama_fast: 2
+  kama_slow: 30
+  supertrend_multiplier: 3.0
+  ichimoku_fast: 9
+  ichimoku_base: 26
+  ichimoku_span: 52
+  ichimoku_displacement: 26
+  pivot_radius: 2
+  support_lookback: 120
+  zone_tolerance: 0.01
+  volume_period: 20
+  volatility_period: 20
+  high_volatility: 0.35
+research:
+  minimum_events: 20
+  minimum_blocks: 8
+  bootstrap_repetitions: 499
+  seed: 481
+  fdr_alpha: 0.10
+  minimum_other_peers: 2
+  large_return: 0.03
+  oversold_rsi: 35
+  lag_threshold: -0.05
+  strong_sector_return: 0.05
+  substantial_drawdown: -0.25
+  consolidation_width: 0.12
+  minimum_block_sessions: 20

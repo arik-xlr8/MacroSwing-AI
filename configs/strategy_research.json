@@ -1,0 +1,34 @@
+{
+  "version": "execution-research-v1",
+  "representative_tickers": ["ASELS", "THYAO", "AKBNK"],
+  "initial_capital": 100000,
+  "allocation_per_position": 0.25,
+  "maximum_positions": 4,
+  "cost_scenarios": {
+    "zero": {"commission_bps": 0, "slippage_bps": 0},
+    "baseline": {"commission_bps": 10, "slippage_bps": 5},
+    "higher": {"commission_bps": 25, "slippage_bps": 15}
+  },
+  "family_horizons": {
+    "bollinger_reversal": 5,
+    "rsi_recovery": 5,
+    "combined_oversold": 5,
+    "trend_recovery": 20,
+    "multiday_pattern": 5,
+    "momentum_persistence": 60,
+    "drawdown_recovery": 120,
+    "consolidation_breakout": 20
+  },
+  "additional_momentum_horizons_ASELS": [1, 3, 5, 10, 20, 120],
+  "banking_catchup_horizon": 20,
+  "variant_horizon": 20,
+  "classroom_example": "ASELS_bollinger_reversal_5",
+  "selection_policy": "No performance selection. Classroom example fixed by first instructor scenario, not return rank.",
+  "independent_holdout": false,
+  "minimum_trades": 20,
+  "maximum_drawdown_limit": 0.30,
+  "cost_drag_warning": 0.05,
+  "stops_and_targets": "not_implemented_optional_intrabar_ambiguity_avoided",
+  "real_returns": "not_computed_publication_and_CPI_index_limitations",
+  "comparison": "All cost scenarios share signals, sessions, sizing and rules. A/B subset is same AKBNK periods; C-E unavailable."
+}
