@@ -201,3 +201,36 @@ Well-covered pure-logic kernels: core (100%), technical (94%), strategies (96%),
 ### Findings
 - **F-07 (Info):** Without the private cache, about 42% of statements, including all 17 MCP tool adapters and every UI page body, are unexercised on a fresh clone. The documented UI/MCP verification can't be reproduced from the public repository.
 
+## Step 6 — CLI smoke tests
+
+- **Date/time:** 2026-12-01 09:25–09:30
+- All outputs went to a temp directory **outside the repo** (`<scratch>/cli/...`). No CLI ran with its default output path. `git status --porcelain` stayed clean.
+
+### `--help` (all exit 0)
+`python -m macroswing.<module> --help` for: `market.cli` (subcommands normalize-yahoo/import/verify), `harness.cli` (analyze/history/provider/replay/review), `patterns.research`, `backtesting.research`, `evidence.research`, `mcp_server.server`, `presentation.launch`, `harness.demonstration`, `harness.experiments`, `data_sources.yahoo`, `data_sources.references`. **11/11 exit 0.** `--help` on the two acquisition modules makes no network call (argparse exits before `acquire()`).
+
+### Offline functional commands (no data cache)
+| Command | Exit | Result |
+|---|---|---|
+| `market.cli verify --report reports/phase02_coverage.json` | 1 | `FileNotFoundError: data\processed\market\ASELS\15b814…\manifest.json` (expected, no cache). The snapshot paths are relative to the current directory, so this only works from the repo root. |
+| `patterns.research --output <tmp>/empty_out --verify` | 1 | `FileNotFoundError …\empty_out\run_manifest.json`. Expected, but a raw traceback instead of a message. |
+| `patterns.research --root <tmp>/empty_root --output <tmp>/pat_out` | 1 | `ValueError: research output must be a subdirectory of the repository` (`patterns/research.py:270`). This guard works. |
+| `patterns.research --root <tmp>/empty_root --output <tmp>/empty_root/out` | 1 | `FileNotFoundError …\empty_root\configs\market_research.yaml`. Expected. |
+| `backtesting.research --verify <tmp>/empty_out` | 1 | `FileNotFoundError …run_manifest.json` |
+| `backtesting.research --root <tmp>/empty_root --output <tmp>/bt_out` | 1 | `FileNotFoundError …\reports\mr03\run_manifest.json` |
+| `evidence.research --verify <tmp>/empty_out` / `--root <tmp>/empty_root --output …` | 1 / 1 | `FileNotFoundError …run_manifest.json` / `…reports\mr03\run_manifest.json` |
+| `presentation.launch --check` | 1 | Clean message: `Startup failed: Missing local research/application file: reports/mr03/summary.json. See docs/ui_setup.md …`. Good UX. |
+| `harness.cli --root <tmp>/empty_root provider` | 0 | `{"status": "OFFLINE_FALLBACK", "live_inference": false}` |
+| `harness.cli --root <tmp>/empty_root history` | 0 | `[]`. It creates `<tmp>/empty_root/data/memory/analyses.sqlite3`. |
+| `harness.cli provider` (default root, no `.env`) | 0 | `OFFLINE_FALLBACK`, `live_inference: false`. No network. |
+| `harness.demonstration --output <tmp>/demo_out` | 1 | `McpError: Connection closed` (MCP server dies, see F-02). It still **created an empty `demo_out/` directory** before failing. |
+| `harness.experiments --output <tmp>/exp_out` | 0 | Wrote a 5.3 KB JSON: `status: PARTIAL_LIVE_LLM_UNAVAILABLE`, every A–E row `NOT_RUN_NO_LIVE_PROVIDER` with null metrics. No LLM call was made. The repo's `data/memory` still has 0 rows afterwards. |
+
+Not run (forbidden or network): `data_sources.yahoo`, `data_sources.references` (downloads), `market.cli normalize-yahoo/import` against real data, and any research command with its default output (`reports/mr03` etc.).
+
+### Findings
+- **F-08 (Low, UX):** The research/verify CLIs (`patterns.research`, `backtesting.research`, `evidence.research`, `market.cli verify`) show raw Python tracebacks for a missing manifest/cache instead of a one-line explanation like the one `presentation.launch --check` gives.
+- **F-09 (Low, safety-by-default):** `python -m macroswing.patterns.research` with **no arguments** defaults to `--output reports/mr03` and runs full research into the tracked-adjacent `reports/` tree (`patterns/research.py:540`). `backtesting.research`/`evidence.research` without `--output` call `run(root, None)`. A user who leaves off `--verify` can regenerate research outputs. Not executed. Found by code reading.
+- **F-10 (Low, portability):** 14 `Path.read_text()` calls in `src/` have no `encoding=` (e.g. `backtesting/research.py:90,106,109,113,116`, `evidence/research.py:150,166,170,184,187`, `presentation/services.py:255`). This host's locale encoding is **cp1254**. Today the files read this way are pure ASCII, so nothing breaks, but any non-ASCII text later added to a manifest or `sources.json` (e.g. Turkish names) would be decoded as cp1254 on Windows and UTF-8 on Mac.
+- **F-11 (Info):** `harness.demonstration` creates its output directory before the MCP connection fails, which leaves an empty directory behind.
+
