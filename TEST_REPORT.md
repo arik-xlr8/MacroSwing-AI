@@ -129,3 +129,28 @@ All 30 failures come from the same cause: **gitignored research artifacts are mi
 - **No inter-test or run-order dependence detected.** Every test gives the same outcome alone, per file, and in the full suite.
 - **F-04 (Low, test isolation / side effect):** Running the suite **creates `data/memory/analyses.sqlite3` inside the repository** (an empty `revisions` table, created at 09:15 during Step 2). It is gitignored, so `git status` is clean. Cause: `tests/test_final_delivery.py:55` calls `presentation.services.application()` without `MACROSWING_MEMORY_PATH`, and the AppTest page tests (`tests/test_presentation.py:18 app()`) do the same. `application()` defaults to `ROOT/data/memory/analyses.sqlite3` (`src/macroswing/presentation/services.py:273-275`), and `DecisionStore.__init__` (`src/macroswing/memory/store.py:15-19`) runs `mkdir` + `CREATE TABLE`. In the author's workspace these tests open the **genuine decision-history database**. That one is only read here, but the tests aren't hermetic. Repro: fresh clone → `pytest` → `ls data/memory`.
 
+## Step 4 — Lint and format (read-only)
+
+- **Date/time:** 2026-12-01 09:18
+- **Commands:** `ruff check --no-cache .` · `ruff format --check --no-cache .` · `ruff format --check --no-cache $(git ls-files '*.py')` · informational: `ruff check --no-cache --select B,BLE,DTZ,S,PLW,ASYNC,PERF --ignore S101 src streamlit_app.py`
+- ruff 0.17.6 (lock-file pin). No `--fix`; no `ruff format` in write mode.
+
+| Check | Result |
+|---|---|
+| `ruff check .` (project config: E4,E7,E9,F,I) | **All checks passed!** |
+| `ruff format --check` on the 85 tracked `.py` files | **85 files already formatted** |
+| `ruff format --check .` (whole tree) | **FAIL: 1 file would be reformatted, 120 already formatted.** The file is `docs/mr03_acceptance.md:151`. |
+
+ruff 0.17 also format-checks Python code blocks inside Markdown. The ```` ```python ```` block at `docs/mr03_acceptance.md:149-157` uses single quotes and hanging indents, which the formatter would rewrite. The project's documented "format checks pass" claim was apparently based on `.py` files only. (Passing `--exclude '*.md'` on Windows did not exclude it; `--exclude` replaces the default exclude list.)
+
+Informational extended lint on `src/` (NOT part of the project config, so not failures; 37 hits). Manually reviewed:
+- `S506` at `core/config.py:171` is a false positive: `_UniqueKeyLoader` subclasses `yaml.SafeLoader`.
+- `B023` at `fundamentals/context.py:69` is a false positive: the closure is called within the same iteration.
+- `B019` at `presentation/services.py:27,37,44,74,83`: `lru_cache` on `Repository` methods. The cached `json()`/`artifact_json()` return the **same mutable dict** to every caller, so a caller that mutates a result corrupts the cache for the rest of the process. Low.
+- `BLE001` blind `except Exception` at `harness/application.py:402`, `harness/demonstration.py:39`, `presentation/app.py:708,912`, `data_sources/yahoo.py:103`. These are intentional fallback paths; noted only.
+- `B905` zip without `strict=` at 6 sites, including `market/partitions.py:31` and `strategies/specification.py:68`. Harmless there (same tuple sliced).
+
+### Findings
+- **F-05 (Low, tooling/docs):** `ruff format --check .` exits 1 because of the Python snippet in `docs/mr03_acceptance.md:149-157`. Repro: `ruff format --check .` with ruff 0.17.6.
+- **F-06 (Low, code quality):** `lru_cache` on instance methods returns shared mutable dicts (`src/macroswing/presentation/services.py:27-45`).
+
