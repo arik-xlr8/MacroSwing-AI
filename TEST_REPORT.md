@@ -299,3 +299,39 @@ NOT TESTED: the real `analyze_query` workflow end-to-end (needs the MCP server, 
 - **F-15 (Low, integrity, BUG relative to the "append-only hashed revisions" claim):** `memory/store.py:44-60` verifies each link back to `""` but has no anchored head or count. Deleting the newest row(s) yields a shorter chain that still validates, so a recorded REJECT/ACCEPT review can be silently rolled back to `PENDING_REVIEW`. Repro: `qa_tests/test_qa_agent_harness.py::test_truncating_latest_revision_is_detected` (xfail).
 - **Observation:** `review(..., "MODIFY")` with no `modified_action` is accepted and leaves the action unchanged (`harness/application.py:571-578`).
 
+## Step 9 — Streamlit app
+
+- **Date/time:** 2026-12-01 09:32–09:34
+- **Commands:**
+  - `python -m pytest qa_tests/test_qa_streamlit_pages.py -q -p no:randomly -p no:cacheprovider`. **16 passed, 1 xfailed** in 5.6 s.
+  - `streamlit run streamlit_app.py --server.headless true --server.address 127.0.0.1 --server.port 56475 --browser.gatherUsageStats false` (free port chosen by the OS), then `curl /_stcore/health` and `curl /`, then the process was killed.
+- `MACROSWING_MEMORY_PATH` pointed to a temp file for all UI runs, so the repo's `data/memory` was not touched by these tests.
+
+### AppTest per page (fresh clone, no cache): **12 pages declared (`PAGES`), 12/12 render with no uncaught exception**
+| Page | Render | What the user sees |
+|---|---|---|
+| Dashboard | OK | caught `FileNotFoundError …reports\mr03\summary.json` + "no missing research values are synthesized" info |
+| Stock Explorer | OK | caught `FileNotFoundError …data\processed\market\ASELS\15b814…` |
+| Pattern Discovery | OK | caught `FileNotFoundError …reports\mr03\pattern_registry.json` |
+| Technical Analysis | OK | caught `FileNotFoundError …data\processed\market\ASELS\…` |
+| Sector Analysis | OK | caught `FileNotFoundError …reports\mr03\summary.json` |
+| Fundamentals (THYAO) | OK | caught `FileNotFoundError …reports\context04\latest.json` |
+| Macro & Context | OK | caught `FileNotFoundError …reports\context04\latest.json` |
+| Strategy & Backtesting | OK | caught `FileNotFoundError …reports\backtest05\latest.json` |
+| AI Research Assistant | **OK, clean** | form renders (1 submit button), no error |
+| Decision History | **OK, clean** | "No saved analyses…" info (empty temp DB) |
+| Experiments | OK | caught `FileNotFoundError …reports\agent06\experiment_metrics_corrected.json` |
+| Data Quality | OK | caught `FileNotFoundError …reports\mr03\summary.json` |
+
+Navigation timings were 0.12–0.37 s per page. Sidebar, universe selector (30 tickers) and the "About" panel load, because `configs/universe.yaml` and `reports/phase02_coverage.json` are tracked.
+
+- **Data-access screen:** this screen is **not shown in a git clone**. It only appears when `SOURCE_EDITION.txt` exists (`presentation/app.py:874`), and that file is only in the packaged ZIP. A git-clone user instead gets 10 pages of raw `FileNotFoundError` messages. With `BIST_ROOT` pointing to a tmp dir (path containing a space and `Ç`) holding only `SOURCE_EDITION.txt` + a copy of `DATA_ACCESS_AND_RIGHTS.md`, the source-edition screen renders correctly: title "academic source edition", redistribution warning, no research navigation, no errors.
+- **Offline AI submission (no cache):** clicking "Run research" doesn't crash. The case is recorded (in the temp DB) as `LOG_AND_CLOSE / HARD_BLOCK / ANALYSIS_UNSAFE`, `candidate_eligible False`, 0 tool calls, 15 skipped states. It **fails safe**, but the only stated reason is `workflow_failed:ExceptionGroup`.
+- **HTTP:** server ready in about 1 s. `/_stcore/health` → **200 `ok`**; `/` → **200** (7,863 bytes). After the kill the port refuses connections (curl `000`).
+- NOT TESTED: visual/browser rendering and chart contents (need the cache plus a browser), and every widget interaction on the 10 data pages.
+
+### Findings
+- **F-16 (Low, privacy/UX):** `presentation/app.py:913` renders `f"{type(exc).__name__}: {exc}"`, so the UI shows absolute local paths including the OS username (`C:\Users\<user>\MacroSwing-AI\…`). Repro: `qa_tests/test_qa_streamlit_pages.py::test_ui_error_does_not_expose_absolute_paths` (xfail).
+- **F-17 (Low, UX/diagnostics):** a missing cache in the AI assistant is recorded only as `workflow_failed:ExceptionGroup` (the anyio `ExceptionGroup` that wraps `McpError: Connection closed`). Users and reviewers can't tell that the cause is missing artifacts. `harness/application.py:402` catches a blind `Exception`.
+- **F-18 (Medium, delivery/docs):** the README tells users to run the app from the repository, but the git repository has **no data-access screen**: it shows 10 error pages. The explicit "data-access instructions" screen documented in README.md line 24 / FINAL_ACCEPTANCE §9 exists only in the ZIP edition (`SOURCE_EDITION.txt` isn't tracked).
+
