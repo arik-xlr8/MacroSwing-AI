@@ -234,3 +234,40 @@ Not run (forbidden or network): `data_sources.yahoo`, `data_sources.references` 
 - **F-10 (Low, portability):** 14 `Path.read_text()` calls in `src/` have no `encoding=` (e.g. `backtesting/research.py:90,106,109,113,116`, `evidence/research.py:150,166,170,184,187`, `presentation/services.py:255`). This host's locale encoding is **cp1254**. Today the files read this way are pure ASCII, so nothing breaks, but any non-ASCII text later added to a manifest or `sources.json` (e.g. Turkish names) would be decoded as cp1254 on Windows and UTF-8 on Mac.
 - **F-11 (Info):** `harness.demonstration` creates its output directory before the MCP connection fails, which leaves an empty directory behind.
 
+## Step 7 — MCP server (offline)
+
+- **Date/time:** 2026-12-01 09:27–09:30
+- **Commands:**
+  - `python -m macroswing.mcp_server.server < /dev/null` (real server, repo root, no data cache)
+  - `python -c "from macroswing.mcp_server.catalog import TOOLS; print(len(TOOLS))"`
+  - `python -m pytest qa_tests/test_qa_mcp_offline.py -q -p no:randomly -p no:cacheprovider`. New tests: **27 passed in 3.59 s**.
+
+### Real server, offline
+`exit=1` after 1.24 s, with **0 bytes on stdout** (the JSON-RPC channel isn't polluted). stderr ends with
+`FileNotFoundError: [Errno 2] No such file or directory: '…\reports\context04\latest.json'` (raised at `src/macroswing/mcp_server/catalog.py:70` in `ResearchTools.__init__`, called from `server.py:16` **before** the `Server` object and handlers exist). The real server therefore **can't list tools or serve any call without the private artifacts**. There is no offline/degraded mode (F-02).
+
+### Tool count vs docs
+`TOOLS` in `catalog.py:44-62` has **17 entries**. The names are identical to the 17 rows of `docs/agent_mcp_tools.md` (T01–T15 + `query_patterns`, `preview_strategies`). **Claim confirmed (static).**
+
+### Protocol surface via real stdio (synthetic stub, clearly labeled)
+`qa_tests/_mcp_stub_server.py` runs the project's real `server.serve()` over real MCP stdio. Only `ResearchTools.__init__` is replaced, with an empty design (`{"ASELS": "QA_SYNTHETIC_STUB"}`) and pytest `tmp_path` as root. Results:
+| Check | Result |
+|---|---|
+| `initialize` | protocolVersion **2025-11-25** (matches the docs), serverInfo `macroswing-research` |
+| `tools/list` | **17 tools**, names = docs. Every `inputSchema` has `additionalProperties: false`. |
+| `build_evidence_bundle {}` | OK: `status RETROSPECTIVE_ONLY`, `historically_actionable false`, `evidence_id E_<24 hex>`, `strict_historical_committed []`. structuredContent == text JSON. |
+| Re-commit that evidence ID in the same session | committed list = `[that id]` |
+| Invented evidence ID | `isError`, `ValueError: invented or out-of-session evidence reference` |
+| Unknown tool | `isError`, `ValueError: unknown tool` |
+| `end=2027-01-01`, `limit=31`, lowercase ticker, extra key `path`, reversed dates | `isError` (pydantic `ValidationError`), no traceback |
+| `strategy_id="../../etc/passwd"` | `isError`, rejected by the SDK schema check: `does not match '^[A-Za-z0-9_]{1,100}$'` |
+| `ticker=THYAO` (not in stub design) | `isError`, `ValueError: ticker not in pinned universe` |
+| `ticker=CCOLA` | `isError`, **`FileNotFoundError: [Errno 2] No such file or directory: 'C:\Users\<user>\AppData\Local\Temp\…\summary.json'`** |
+| 12 direct `ToolArgs` boundary cases + exact-bound acceptance | all as expected |
+
+No real tool could be called with data. **NOT TESTED: all 17 tool adapters against genuine artifacts** (they need `reports/mr03`, `context04`, `backtest05`, `data/processed/market`).
+
+### Findings
+- **F-02 (confirmed, Medium):** see Step 2. The MCP server can't start from a fresh clone.
+- **F-12 (Low, information disclosure):** `server.py:38-43` returns `f"{type(exc).__name__}: {str(exc)[:300]}"` for `FileNotFoundError`. That message contains the **absolute local filesystem path, including the OS username**, and it goes to the MCP client and therefore to the LLM. This contradicts the comment at `server.py:39` ("No credential-bearing network exceptions or arbitrary paths are returned"). Repro: `qa_tests/test_qa_mcp_offline.py::test_error_text_leaks_absolute_local_path` (CCOLA call with a missing `summary.json`). With the real cache, any missing per-ticker artifact (e.g. a features parquet) would leak the same way.
+
