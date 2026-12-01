@@ -101,3 +101,31 @@ All 30 failures come from the same cause: **gitignored research artifacts are mi
 - **F-02 (Medium, robustness):** `src/macroswing/mcp_server/catalog.py:70` has the MCP server crash on startup (`FileNotFoundError`) when `reports/context04/latest.json` is absent. There is no degraded/offline mode, and the client only sees the opaque `McpError: Connection closed`. Repro: `python -m macroswing.mcp_server.server` in a fresh clone (see Step 7).
 - **F-03 (Low, docs):** The documented test counts (288/291/292) don't match the 293 tests collected now.
 
+## Step 3 — Per-module runs and isolation
+
+- **Date/time:** 2026-12-01 09:17 (per-file), 09:18–09:35 (per-test isolation)
+- **Commands:**
+  - `for f in tests/test_*.py; do python -m pytest -q -p no:randomly -p no:cacheprovider $f; done`
+  - Per-test isolation: `pytest --collect-only -q` → 293 node IDs, then **each node ID in its own fresh `python -m pytest` process**.
+
+| File (run alone) | Result |
+|---|---|
+| test_agent_harness.py | 4 failed, 36 passed in 6.51s |
+| test_backtesting.py | 46 passed, 1 skipped in 0.88s |
+| test_config.py | 26 passed in 0.60s |
+| test_context.py | 43 passed in 1.21s |
+| test_context_artifacts.py | 6 skipped in 0.75s |
+| test_contracts.py | 24 passed in 0.09s |
+| test_final_delivery.py | 2 failed, 3 passed in 3.15s |
+| test_market.py | 31 passed in 1.22s |
+| test_market_research.py | 36 passed in 0.94s |
+| test_package.py | 2 passed in 2.04s |
+| test_presentation.py | 24 failed, 2 passed in 7.92s |
+| test_research_artifacts.py | 7 skipped in 0.51s |
+
+**Per-test isolation (293 separate processes): 249 passed, 30 failed, 14 skipped.** The set of failing node IDs and the set of skipped node IDs are **identical** (`diff` empty) to the full-suite run in Step 2.
+
+### Findings
+- **No inter-test or run-order dependence detected.** Every test gives the same outcome alone, per file, and in the full suite.
+- **F-04 (Low, test isolation / side effect):** Running the suite **creates `data/memory/analyses.sqlite3` inside the repository** (an empty `revisions` table, created at 09:15 during Step 2). It is gitignored, so `git status` is clean. Cause: `tests/test_final_delivery.py:55` calls `presentation.services.application()` without `MACROSWING_MEMORY_PATH`, and the AppTest page tests (`tests/test_presentation.py:18 app()`) do the same. `application()` defaults to `ROOT/data/memory/analyses.sqlite3` (`src/macroswing/presentation/services.py:273-275`), and `DecisionStore.__init__` (`src/macroswing/memory/store.py:15-19`) runs `mkdir` + `CREATE TABLE`. In the author's workspace these tests open the **genuine decision-history database**. That one is only read here, but the tests aren't hermetic. Repro: fresh clone → `pytest` → `ls data/memory`.
+
