@@ -46,3 +46,58 @@ Key versions (from `pip freeze`, 71 packages): pandas 3.1.1, numpy 2.5.5, pyarro
 ### Findings
 - None blocking. Lock files resolve cleanly on Windows/CPython 3.12.10 (the project claims 3.12.3).
 
+## Step 2 — Full existing suite
+
+- **Date/time:** 2026-12-01 09:15
+- **Command:** `python -m pytest -v -rs -p no:randomly -p no:cacheprovider` (`-p no:cacheprovider` keeps `.pytest_cache` out of the checkout. It is gitignored anyway.)
+- **Result:** **293 collected: 249 passed, 30 failed, 14 skipped** in 20.89 s (exit 1)
+
+### Comparison with documented claims
+| Source | Claim | Observed (fresh clone, no data cache) |
+|---|---|---|
+| FINAL_ACCEPTANCE.md §12 / README.md line 22 | 291 passed, zero skips | 293 collected, 249 passed |
+| docs/progress.md ("clean Windows academic submission") | 292 passed, no skips | — |
+| README.md line 28 (Phase 07 paragraph) | 288 tests pass | — |
+
+The collected count (293) is larger than every documented number, so the docs are stale against the code (see Step 12). The documented pass counts require the private, gitignored `data/` + `reports/*/` caches. **The repository as cloned cannot reproduce them.**
+
+### Per-file results
+| File | Pass | Fail | Skip |
+|---|---|---|---|
+| test_agent_harness.py | 36 | 4 | 0 |
+| test_backtesting.py | 46 | 0 | 1 |
+| test_config.py | 26 | 0 | 0 |
+| test_context.py | 43 | 0 | 0 |
+| test_context_artifacts.py | 0 | 0 | 6 |
+| test_contracts.py | 24 | 0 | 0 |
+| test_final_delivery.py | 3 | 2 | 0 |
+| test_market.py | 31 | 0 | 0 |
+| test_market_research.py | 36 | 0 | 0 |
+| test_package.py | 2 | 0 | 0 |
+| test_presentation.py | 2 | 24 | 0 |
+| test_research_artifacts.py | 0 | 0 | 7 |
+| **Total** | **249** | **30** | **14** |
+
+### Every skip and its reason (all legitimate: gitignored data absent)
+- `tests/test_backtesting.py:381`: "genuine run pointer has not yet been published" (`reports/backtest05/latest.json` missing)
+- `tests/test_context_artifacts.py:24,34,46,63,79,91` (6): "genuine local context run unavailable" (module-level `skipif`, `reports/context04/latest.json`)
+- `tests/test_research_artifacts.py:35,46,68,81,99,131,153` (7): "genuine local MR03 run not present" (`reports/mr03/run_manifest.json`)
+
+### Every failure, with its root cause
+All 30 failures come from the same cause: **gitignored research artifacts are missing**. These tests have no `skipif` guard, so they FAIL instead of SKIP.
+
+| Test(s) | Exact error | Root cause |
+|---|---|---|
+| test_agent_harness.py::test_real_mcp_initialization_discovery_calls_and_error_propagation | `mcp.shared.exceptions.McpError: Connection closed`. Server stderr: `FileNotFoundError: ...reports\context04\latest.json` at `src/macroswing/mcp_server/catalog.py:70` | The MCP server's `ResearchTools.__init__` reads the context04/backtest05/mr03 pointers unconditionally, so the server process dies during initialization. |
+| test_agent_harness.py::test_real_harness_pending_review_and_safe_block | `assert ('HARD_BLOCK' == 'PENDING_REVIEW'` (line 356) | Same: the MCP server can't start, so the harness hard-blocks. |
+| test_agent_harness.py::test_tool_budget_is_persisted_safe_failure, ::test_malicious_mock_model_cannot_bypass_harness_or_invent_claims | `assert 0 == 17` / `StopIteration` | Same: there are no tool calls, so the assertions over the call list fail. |
+| test_final_delivery.py::test_historical_audit_is_read_only | `KeyError: 'analysis not found'` (`src/macroswing/memory/store.py:49` via `harness/application.py:596`) | Needs a recorded case in the gitignored SQLite `data/memory/`. |
+| test_final_delivery.py::test_explicit_sixty_session_backtest | `assert 'LOG_AND_CLOSE' == 'HUMAN_REVIEW'` (line 75) | MCP server can't start (as above), so the workflow closes early. |
+| test_presentation.py::test_every_page_executes_widgets_against_genuine_artifacts[10 of 12 pages] | `assert not ElementList(_list=[Error()])` | Pages render `st.error` because `reports/mr03/summary.json`, `reports/context04/latest.json`, `reports/backtest05/latest.json`, `reports/agent06/...` or `data/processed/market/...` are missing. Only `[AI Research Assistant]` and `[Decision History]` pass. |
+| test_presentation.py (14 other tests) | `FileNotFoundError ...reports\agent06\latest.json`, `...reports\mr03\summary.json`, `StopIteration`, etc. | Same missing artifacts. |
+
+### Findings
+- **F-01 (Medium, test hygiene):** 30 data-dependent tests in `tests/test_agent_harness.py`, `tests/test_final_delivery.py` and `tests/test_presentation.py` have no skip guard, unlike `test_research_artifacts.py`/`test_context_artifacts.py`, which do. On a fresh clone `pytest` exits 1. Repro: fresh clone, then `pytest`. Likely cause: the suite was only ever run in the author's workspace with the private cache present.
+- **F-02 (Medium, robustness):** `src/macroswing/mcp_server/catalog.py:70` has the MCP server crash on startup (`FileNotFoundError`) when `reports/context04/latest.json` is absent. There is no degraded/offline mode, and the client only sees the opaque `McpError: Connection closed`. Repro: `python -m macroswing.mcp_server.server` in a fresh clone (see Step 7).
+- **F-03 (Low, docs):** The documented test counts (288/291/292) don't match the 293 tests collected now.
+
