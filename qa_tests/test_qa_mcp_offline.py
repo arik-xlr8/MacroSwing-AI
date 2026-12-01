@@ -154,13 +154,19 @@ def test_ticker_outside_pinned_universe_rejected(session_results):
     assert r[9].isError and "pinned universe" in r[9].content[0].text
 
 
-def test_error_text_leaks_absolute_local_path(session_results):
-    """Documents F-12: FileNotFoundError text (with the absolute path) is returned to the
-    MCP client/model, contrary to the server comment 'No ... arbitrary paths are returned'."""
+def test_ccola_without_artifact_is_error(session_results):
     _, _, r = session_results
-    text = r[10].content[0].text
-    assert r[10].isError and text.startswith("FileNotFoundError")
-    assert "QA_STUB_NO_ARTIFACTS" in text  # absolute filesystem path is in the message
+    assert r[10].isError and r[10].content[0].text.startswith("FileNotFoundError")
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="BUG F-12: server.py:41 returns str(FileNotFoundError) including the absolute "
+    "local path (and OS username) to the MCP client, contrary to the comment at line 39.",
+)
+def test_error_text_does_not_leak_absolute_local_path(session_results):
+    _, _, r = session_results
+    assert "QA_STUB_NO_ARTIFACTS" not in r[10].content[0].text
 
 
 @pytest.mark.parametrize(

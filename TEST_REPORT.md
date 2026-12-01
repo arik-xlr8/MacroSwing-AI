@@ -269,5 +269,33 @@ No real tool could be called with data. **NOT TESTED: all 17 tool adapters again
 
 ### Findings
 - **F-02 (confirmed, Medium):** see Step 2. The MCP server can't start from a fresh clone.
-- **F-12 (Low, information disclosure):** `server.py:38-43` returns `f"{type(exc).__name__}: {str(exc)[:300]}"` for `FileNotFoundError`. That message contains the **absolute local filesystem path, including the OS username**, and it goes to the MCP client and therefore to the LLM. This contradicts the comment at `server.py:39` ("No credential-bearing network exceptions or arbitrary paths are returned"). Repro: `qa_tests/test_qa_mcp_offline.py::test_error_text_leaks_absolute_local_path` (CCOLA call with a missing `summary.json`). With the real cache, any missing per-ticker artifact (e.g. a features parquet) would leak the same way.
+- **F-12 (Low, information disclosure):** `server.py:38-43` returns `f"{type(exc).__name__}: {str(exc)[:300]}"` for `FileNotFoundError`. That message contains the **absolute local filesystem path, including the OS username**, and it goes to the MCP client and therefore to the LLM. This contradicts the comment at `server.py:39` ("No credential-bearing network exceptions or arbitrary paths are returned"). Repro: `qa_tests/test_qa_mcp_offline.py::test_error_text_does_not_leak_absolute_local_path` (strict `xfail`; CCOLA call with a missing `summary.json`). With the real cache, any missing per-ticker artifact (e.g. a features parquet) would leak the same way.
+
+## Step 8 — Agent harness, offline
+
+- **Date/time:** 2026-12-01 09:30–09:34
+- **Command:** `python -m pytest qa_tests/test_qa_agent_harness.py -q -p no:randomly -p no:cacheprovider`. **55 passed, 2 xfailed (known bugs, strict)** in about 1.7 s. Whole `qa_tests/` at this point: 82 passed, 3 xfailed.
+- All fixtures are labeled SYNTHETIC. SQLite files live only in pytest `tmp_path`. HTTP is replaced with `httpx.MockTransport` or a client that raises if constructed, so **no network request was made** and Ollama/OpenAI were never contacted.
+- Convention: a confirmed bug is written as a test of the **correct** behavior, marked `@pytest.mark.xfail(strict=True, reason="BUG F-xx …")`, so it shows up as `xfailed` and turns red once fixed.
+
+| Area | Verified |
+|---|---|
+| State machine | `STATES` = the 17 documented states in order (`HarnessState` has 17 members). A full START→HUMAN_REVIEW walk needs every state's tools to succeed **in that state**, `gate` before RISK_GATE exits and `explanation` before GENERATE_EXPLANATION exits. LOG_AND_CLOSE is refused while review is `PENDING_REVIEW`. |
+| Invalid transitions | skip, backwards, self-loop, START→LOG_AND_CLOSE and an unknown state all raise `ValueError` and leave state/transitions untouched. A failed (`ERROR`) or wrong-state tool success does not satisfy the guard. A `BLOCKED_DATA_QUALITY` result blocks normal progress. |
+| `hard_stop` | From each of the 16 non-terminal states: LOG_AND_CLOSE, `ANALYSIS_UNSAFE`, `candidate_eligible False`, and exactly the intermediate states listed as skipped. |
+| Roles | **6 roles**. The union of role tools == the 17 MCP tools == the union of `STATE_TOOLS`. Every state's assigned role (`STATE_ROLE`) is authorized for all of that state's tools. Wrong role, wrong state, tool-less state, unknown tool and the RISK_GATE tool are all rejected. |
+| Explanation validator | path escapes (`data.__class__`, out-of-range index, `../`, non-int index) rejected. A negative index (`data.items.-1`) resolves. An int claim for a bool field is rejected. **A bool claim for an int field is accepted (F-13, xfail).** |
+| Provider, no key | offline→`OFFLINE_FALLBACK`; openai w/o model→`MISSING_MODEL`; w/o key→`MISSING_CREDENTIALS`; key but `allow_paid=false`→`PAID_INFERENCE_NOT_AUTHORIZED`; ollama+model→`CONFIGURED_NOT_YET_VERIFIED`. `generate()` raises `ProviderError` **without constructing an HTTP client** in the first three cases. |
+| Provider, bad key (mocked 401) | `retries=2` gives exactly 3 attempts, then `ProviderError("PROVIDER_FAILED_OR_INVALID_RESPONSE")`. The audit holds 3×`ERROR/HTTPStatusError`. The fake key is **absent** from the audit, `repr`, `model_dump()` and `model_dump_json()`. Malformed model JSON fails closed (`ValidationError`). Settings bounds (provider enum, timeout 0/61, retries 3, max_tokens 127, extra field) are rejected. |
+| `.env` loading | `ProviderSettings.environment(tmp)` reads a tmp `.env`. With no `.env`/env vars the result is offline. |
+| Memory store (tmp SQLite) | round trip, `revision`/`previous_hash` chain, latest revision returned by `list_cases`. Non-UUID IDs (including `"1; DROP TABLE revisions"`) are rejected and unknown IDs raise `KeyError`. A tampered payload and a deleted middle revision are both detected ("integrity failure"). Replay rejects `../` artifact paths and changed hashes. **Deleting the latest revision is NOT detected (F-15, xfail).** |
+| Review guards | invalid status, blank (whitespace) reviewer or reason, a modification without MODIFY, a candidate action and a non-enum action are all rejected **and nothing is persisted**. |
+
+NOT TESTED: the real `analyze_query` workflow end-to-end (needs the MCP server, so needs the cache, F-02) and live Ollama/OpenAI inference (forbidden by the rules, and no model is installed for this test).
+
+### Findings
+- **F-13 (Low, validation, BUG):** `src/macroswing/harness/workflow.py:126`, `if actual != claim.value or type(actual) is bool and type(claim.value) is not bool`, only guards a bool **observed** value. A model claim of `True` for an observed integer `1` (or `False` for `0`) passes because `True == 1`. Repro: `qa_tests/test_qa_agent_harness.py::test_bool_claim_for_int_field_rejected`. Likely fix: compare `type(actual) is bool` **xor** `type(claim.value) is bool`.
+- **F-14 (Low, secrets hygiene, design):** `ProviderSettings.environment()` (`agents/provider.py:32`) calls `load_dotenv(..., override=False)`, which copies `MACROSWING_API_KEY` from `.env` into `os.environ` for the rest of the process. Every child process (the MCP server spawned by `mcp_server/client.py:36-41`, the Streamlit launcher's `subprocess.run`) then inherits the API key, although they don't need it. `OPENAI_API_KEY` from the ambient environment is also picked up silently (`provider.py:39`). Verified by `test_environment_loader_reads_dotenv_and_mutates_process_env`.
+- **F-15 (Low, integrity, BUG relative to the "append-only hashed revisions" claim):** `memory/store.py:44-60` verifies each link back to `""` but has no anchored head or count. Deleting the newest row(s) yields a shorter chain that still validates, so a recorded REJECT/ACCEPT review can be silently rolled back to `PENDING_REVIEW`. Repro: `qa_tests/test_qa_agent_harness.py::test_truncating_latest_revision_is_detected` (xfail).
+- **Observation:** `review(..., "MODIFY")` with no `modified_action` is accepted and leaves the action unchanged (`harness/application.py:571-578`).
 
