@@ -18,7 +18,7 @@ Submission Date: November 30, 2026
 
 ---
 
-# Final delivery ? BIST Intelligence
+# Final delivery — BIST Intelligence
 
 Start with [FINAL_ACCEPTANCE.md](FINAL_ACCEPTANCE.md), [the report](Final_Technical_Report.pdf), [deliverables index](FINAL_DELIVERABLES_INDEX.md) and [classroom guide](CLASSROOM_DEMO_GUIDE.md). Final workspace verification:291 tests passed. Native Mac and genuine human review remain pending.
 
